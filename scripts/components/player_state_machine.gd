@@ -5,6 +5,7 @@ var time_scale : float = 1.0 :
 	set(new_time_scale):
 		player.time_scale = new_time_scale
 	get():
+		if not player: return 1.0
 		return player.time_scale
 
 

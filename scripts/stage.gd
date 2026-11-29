@@ -9,7 +9,7 @@ signal new_ball_spawned()
 @export  var default_wall_shader : Material = Globals.default_wall_shader
 @onready var player_spawns       : Array[Node2D] = [$p1_spawn, $p2_spawn, $p3_spawn, $p4_spawn]
 @onready var ball_spawn          : Node2D        = $ball_spawn
-var player_scene      : PackedScene = preload("res://stuff/characters/stall/player.tscn")
+#var player_scene      : PackedScene = preload("res://stuff/characters/stall/player.tscn")
 var ball_scene        : PackedScene = preload("res://stuff/bal.tscn")
 var score_line_scene  : PackedScene = preload("res://stuff/score_line.tscn")
 var score_line_height : float
@@ -106,6 +106,7 @@ func online_show_ui() -> void:
 func online_spawn_players() -> void:
 	if not multiplayer.is_server(): return
 	for i : int in range(Lobby.players.size()):
+		var player_scene : PackedScene = Globals.selected_characters[i]
 		var player : Player = player_scene.instantiate()
 		var id     : int    = Lobby.players.keys()[i]
 		player.id               = id
@@ -121,6 +122,7 @@ func online_spawn_players() -> void:
 
 func local_spawn_players() -> void:
 	for i : int in range(Globals.registered_controllers.size()):
+		var player_scene : PackedScene = Globals.selected_characters[i]
 		var player             : Player           = player_scene.instantiate()
 		var device             : int              = Globals.registered_controllers[i]
 		var point_display      : HBoxContainer    = UI.point_displays[i]

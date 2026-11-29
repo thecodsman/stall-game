@@ -9,7 +9,7 @@ class_name Player extends CharacterBody2D
 @export var AIR_ACCEL       : float = 8.0
 @export var AIR_FRICTION    : float = 2.0
 @export var AIR_SPEED       : float = 100.0
-@export var BASE_GRAVITY    : float = 700.0
+@export var BASE_GRAVITY    : float = 325
 @export var FRICTION        : float = 20
 @export var COYOTE_TIME     : float = 0.05
 @export var MAX_JUMPS       : int   = 2
@@ -47,6 +47,13 @@ class_name Player extends CharacterBody2D
 @onready var air_accel : float = AIR_ACCEL
 @onready var air_friction : float = AIR_FRICTION
 @onready var air_speed : float = AIR_SPEED
+enum Jump {
+	NORMAL,
+	SUPER,
+	HYPER,
+	ULTRA,
+	}
+var jump : Jump
 var in_water : bool = false
 var jumps : int = MAX_JUMPS
 var direction : float = 0
@@ -57,3 +64,47 @@ var stage_size : Vector2 = Vector2(96,96)
 var process_state : bool = false
 var wall_jump_dir : float = 0
 var dashes : int = 1
+
+
+@rpc("authority", "call_local", "unreliable")
+func spawn_spark(pos : Vector2) -> void:
+	var spark_scene : PackedScene = preload("res://particles/spark.tscn")
+	var spark : Node2D = spark_scene.instantiate()
+	spark.global_position = global_position + pos
+	get_parent().add_child(spark)
+
+
+@rpc("authority", "call_local", "unreliable")
+func spawn_smoke(pos : Vector2 = Vector2(0, 4)) -> void:
+	var smoke_scene : PackedScene = preload("res://particles/smoke.tscn")
+	var smoke : GPUParticles2D = smoke_scene.instantiate()
+	add_child(smoke)
+	smoke.emitting = true
+	smoke.process_material.direction.x = sign(velocity.x)
+	smoke.position = pos
+	await smoke.finished
+	smoke.queue_free()
+
+
+func check_for_drop_through() -> bool:
+	const platform_collision_layer : int = 4
+	var threshold : float = 0.85
+	if input.direction.y > threshold && not is_on_floor():
+		set_collision_mask_value(platform_collision_layer, false)
+		return true
+	elif input.just_smashed() && (input.direction.angle() > PI*0.25 && input.direction.angle() < PI*0.75) && is_on_floor():
+		set_collision_mask_value(platform_collision_layer, false)
+		velocity.y = 10
+		return true
+	else:
+		set_collision_mask_value(platform_collision_layer, true)
+		return false
+
+
+func check_for_fastfall() -> bool:
+	if input.just_smashed() && abs(angle_difference(input.direction.angle(), PI/2)) < PI/4 && velocity.y > -10 && not fast_falling:
+		velocity.y = FAST_FALL_SPEED
+		fast_falling = true
+		spawn_spark.rpc(Vector2(4,-4))
+		return true
+	return false

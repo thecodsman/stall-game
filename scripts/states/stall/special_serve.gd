@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 @export var hackey_scene : PackedScene
 @export var serve_power : float

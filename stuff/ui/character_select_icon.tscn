@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c4ausvu7gpa2j"]
+[gd_scene format=3 uid="uid://c4ausvu7gpa2j"]
 
 [ext_resource type="Script" uid="uid://di3jk6alnmxmt" path="res://scripts/ui/character_select_icon.gd" id="1_cl7ej"]
 [ext_resource type="Shader" uid="uid://bcp0g2gxx30p7" path="res://shaders/outline.gdshader" id="2_am1nl"]
@@ -40,7 +40,7 @@ properties/2/path = NodePath(".:border_color")
 properties/2/spawn = true
 properties/2/replication_mode = 2
 
-[node name="character_select_icon" type="Panel" node_paths=PackedStringArray("sprite")]
+[node name="character_select_icon" type="Panel" unique_id=1511405511 node_paths=PackedStringArray("sprite")]
 custom_minimum_size = Vector2(14, 14)
 offset_right = 14.0
 offset_bottom = 14.0
@@ -50,9 +50,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_m2h76")
 script = ExtResource("1_cl7ej")
 sprite = NodePath("sprite")
 
-[node name="sprite" type="Sprite2D" parent="."]
+[node name="sprite" type="Sprite2D" parent="." unique_id=1108755119]
 material = SubResource("ShaderMaterial_7acnf")
 position = Vector2(7, 7)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1491050714]
 replication_config = SubResource("SceneReplicationConfig_sthox")

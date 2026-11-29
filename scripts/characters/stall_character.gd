@@ -1,4 +1,5 @@
-class_name StallCharacter extends Player
+class_name StallCharacter
+extends Player
 
 @export var SLIDE_SPEED : float = 100.0
 @export var MAX_SLIDE_BOOST_SPEED : float = 300.0
@@ -26,13 +27,6 @@ enum Attack {
 	}
 var attack : Attack
 
-enum Jump {
-	NORMAL,
-	SUPER,
-	HYPER,
-	ULTRA,
-	}
-var jump : Jump
 
 
 @rpc("any_peer", "call_local", "reliable") # any peer so the host can set peers settings
@@ -172,18 +166,6 @@ func stall_ball(ball_path : NodePath) -> void:
 
 
 @rpc("authority", "call_local", "unreliable")
-func spawn_smoke(pos : Vector2 = Vector2(0, 4)) -> void:
-	var smoke_scene : PackedScene = preload("res://particles/smoke.tscn")
-	var smoke : GPUParticles2D = smoke_scene.instantiate()
-	add_child(smoke)
-	smoke.emitting = true
-	smoke.process_material.direction.x = sign(velocity.x)
-	smoke.position = pos
-	await smoke.finished
-	smoke.queue_free()
-
-
-@rpc("authority", "call_local", "unreliable")
 func spawn_afterimage(time : float = 0.1) -> void:
 	var after_image : Sprite2D = Sprite2D.new()
 	after_image.texture = sprite.texture
@@ -197,14 +179,6 @@ func spawn_afterimage(time : float = 0.1) -> void:
 	after_image.modulate = self_modulate
 	tween.tween_property(after_image, "self_modulate", Color(1,1,1, self_modulate.a), time)
 	tween.tween_callback(after_image.queue_free)
-
-
-@rpc("authority", "call_local", "unreliable")
-func spawn_spark(pos : Vector2) -> void:
-	var spark_scene : PackedScene = preload("res://particles/spark.tscn")
-	var spark : Node2D = spark_scene.instantiate()
-	spark.global_position = global_position + pos
-	get_parent().add_child(spark)
 
 
 func _on_water_detector_water_entered() -> void:

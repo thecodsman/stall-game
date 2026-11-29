@@ -1,84 +1,84 @@
 [gd_scene format=3 uid="uid://brh0j5uih2n1d"]
 
-[ext_resource type="Script" uid="uid://bxt6cy68pdn55" path="res://scripts/characters/stall_character.gd" id="1_rh03w"]
-[ext_resource type="PackedScene" uid="uid://ddfslqlgeoypg" path="res://particles/trail_fx.tscn" id="2_yi3w4"]
-[ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/sprite.gd" id="3_5hghs"]
-[ext_resource type="Script" uid="uid://dqea64wcx8g37" path="res://scripts/components/player_state_machine.gd" id="3_h1fg1"]
-[ext_resource type="Script" uid="uid://b5mw4udhfihtj" path="res://stuff/debug/label.gd" id="3_pvedf"]
-[ext_resource type="Script" uid="uid://eqj4tsk1peib" path="res://scripts/states/stall/idle.gd" id="3_uheho"]
-[ext_resource type="Script" uid="uid://wex10hck3ngd" path="res://scripts/hitbox.gd" id="3_xc1ee"]
-[ext_resource type="Script" uid="uid://b1xarc5gx601o" path="res://scripts/states/stall/air.gd" id="4_1fg0o"]
-[ext_resource type="AudioStream" uid="uid://dckhqsnsynhwp" path="res://sounds/kick.wav" id="4_pbn0x"]
-[ext_resource type="PackedScene" uid="uid://cg4flosl1w4qt" path="res://stuff/hit_fx.tscn" id="4_wvly4"]
-[ext_resource type="Script" uid="uid://ddid1mlisirg" path="res://scripts/states/stall/crouch.gd" id="5_j6qpu"]
-[ext_resource type="Script" uid="uid://b5kk0aof20sh3" path="res://scripts/states/stall/jump.gd" id="6_cw3q5"]
-[ext_resource type="AudioStream" uid="uid://cvy7sd2sqxotu" path="res://sounds/dash.wav" id="6_iqidt"]
-[ext_resource type="AudioStream" uid="uid://dojtu42gvjf7c" path="res://sounds/jump.wav" id="7_28f3j"]
-[ext_resource type="Script" uid="uid://b1ec5nyr1rf15" path="res://scripts/states/stall/backflip.gd" id="7_h1fg1"]
-[ext_resource type="Script" uid="uid://c5xao725ffavr" path="res://scripts/states/stall/block.gd" id="7_kv1kd"]
-[ext_resource type="AudioStream" uid="uid://b6cx0yte18dbu" path="res://sounds/walk.wav" id="8_b0gpc"]
-[ext_resource type="Script" uid="uid://droan6oj5wels" path="res://scripts/states/stall/wall.gd" id="8_pvedf"]
-[ext_resource type="Script" uid="uid://d2bauq2q5x7ed" path="res://scripts/player_input.gd" id="9_xoaqs"]
-[ext_resource type="Script" uid="uid://mi4k0v3qnumj" path="res://scripts/states/stall/dash.gd" id="10_pyp4g"]
-[ext_resource type="Script" uid="uid://vvat87877580" path="res://scripts/states/stall/homing_dash.gd" id="11_ofi12"]
-[ext_resource type="Script" uid="uid://cc202i261tlgw" path="res://scripts/states/stall/landing.gd" id="12_dkcv3"]
-[ext_resource type="Script" uid="uid://cp2g8p8qgbru4" path="res://scripts/states/stall/walk.gd" id="13_n5mfw"]
-[ext_resource type="PackedScene" uid="uid://dxly1vyrpvnlg" path="res://stuff/water_detector.tscn" id="13_rh03w"]
-[ext_resource type="Script" uid="uid://l0mm4pbq5p8l" path="res://scripts/states/stall/initial_sprint.gd" id="14_j8neq"]
-[ext_resource type="Script" uid="uid://bycncl213s3ie" path="res://scripts/states/stall/run.gd" id="15_fg1bk"]
-[ext_resource type="Script" uid="uid://ca67n8aoeigdo" path="res://scripts/states/stall/turn_around.gd" id="16_ogg5k"]
-[ext_resource type="Script" uid="uid://cf6gg6x8wbjwi" path="res://scripts/states/stall/super_run.gd" id="17_wrohi"]
-[ext_resource type="Script" uid="uid://t5wpgcb7vnyd" path="res://scripts/states/stall/skidding.gd" id="18_qx8pq"]
-[ext_resource type="Script" uid="uid://cq2xwxs0snpbj" path="res://scripts/states/stall/super_slide.gd" id="19_85qgt"]
-[ext_resource type="Script" uid="uid://df8tsff8hlm8i" path="res://scripts/states/stall/attack.gd" id="20_eyxu5"]
-[ext_resource type="Script" uid="uid://dxt71pb74vh5p" path="res://scripts/states/stall/stall.gd" id="21_h1fg1"]
-[ext_resource type="Script" uid="uid://g2sdufx7cu6n" path="res://scripts/states/stall/stall_kick.gd" id="22_pvedf"]
-[ext_resource type="Texture2D" uid="uid://bl55lrfkw1gl4" path="res://sprites/characters/stall/MOVEMENT/STALL-IDLE.png" id="26_ofi12"]
-[ext_resource type="Script" uid="uid://d0b2tuem82x6p" path="res://scripts/states/stall/hit_stun.gd" id="26_ptdy0"]
-[ext_resource type="Script" uid="uid://dx2eiikkredv7" path="res://scripts/states/stall/special_serve.gd" id="27_hvu3b"]
-[ext_resource type="PackedScene" uid="uid://cqojl1g04vwsm" path="res://stuff/characters/stall/hackey_sack.tscn" id="28_poxvi"]
-[ext_resource type="Texture2D" uid="uid://b4s5bcrjoj3md" path="res://sprites/characters/stall/MOVEMENT/STALL-BACKFLIP.png" id="31_dkcv3"]
-[ext_resource type="Texture2D" uid="uid://d3ihahftvoqx5" path="res://sprites/characters/stall/block.png" id="32_amlaw"]
-[ext_resource type="Texture2D" uid="uid://cv0i7g7cs87y0" path="res://sprites/characters/stall/MOVES/STALL-BAIR.png" id="32_n5mfw"]
-[ext_resource type="Script" uid="uid://b4yq6amnog6xr" path="res://scripts/components/hurtbox.gd" id="33_4u6wc"]
-[ext_resource type="Script" uid="uid://bxooyi46k70s2" path="res://scripts/components/player_block.gd" id="33_86jq0"]
-[ext_resource type="Texture2D" uid="uid://dexldu082yfj6" path="res://sprites/characters/stall/MOVEMENT/STALL-CROUCH.png" id="33_dkcv3"]
-[ext_resource type="FontFile" uid="uid://dq3ivvjy1lslp" path="res://font/miaow default.ttf" id="33_h1fg1"]
-[ext_resource type="Texture2D" uid="uid://ccdt17huiuwvm" path="res://sprites/characters/stall/MOVES/STALL-DAIR.png" id="34_n5mfw"]
-[ext_resource type="Texture2D" uid="uid://6x43ct26aumr" path="res://sprites/characters/stall/MOVES/STALL-BLOCK.png" id="34_y5smf"]
-[ext_resource type="Texture2D" uid="uid://04cg3w0a7tdf" path="res://sprites/characters/stall/MOVEMENT/STALL-DASH.png" id="35_j8neq"]
-[ext_resource type="Texture2D" uid="uid://xhn6st1yqwyw" path="res://sprites/characters/stall/MOVES/STALL-DASHATTACK.png" id="36_fg1bk"]
-[ext_resource type="Texture2D" uid="uid://be3uimtbxcg2v" path="res://sprites/characters/stall/MOVES/STALL-SLIDE.png" id="37_ogg5k"]
-[ext_resource type="Texture2D" uid="uid://bx1tcomjpbigr" path="res://sprites/characters/stall/MOVES/STALL-FAIR.png" id="38_wrohi"]
-[ext_resource type="Texture2D" uid="uid://cnynomptwkm6c" path="res://sprites/characters/stall/MOVEMENT/STALL-JUMPFALL.png" id="39_qx8pq"]
-[ext_resource type="Texture2D" uid="uid://di4n32gblq1eu" path="res://sprites/characters/stall/MOVES/STALL-NAIR.png" id="40_85qgt"]
-[ext_resource type="Texture2D" uid="uid://dv2ekif86800g" path="res://sprites/characters/stall/MOVES/STALL-NKICK.png" id="41_eyxu5"]
-[ext_resource type="Texture2D" uid="uid://pnimnk34q5hk" path="res://sprites/characters/stall/MOVEMENT/STALL-WALL.png" id="42_ddlya"]
-[ext_resource type="Texture2D" uid="uid://bcntsyuq2oom7" path="res://sprites/characters/stall/MOVEMENT/STALL-RUN.png" id="43_k52sx"]
-[ext_resource type="Texture2D" uid="uid://dqr1h8dj7o0fm" path="res://sprites/characters/stall/MOVEMENT/STALL-INITDASH.png" id="44_eovm7"]
-[ext_resource type="Texture2D" uid="uid://cnu8xk0vd7px4" path="res://sprites/characters/stall/MOVES/STALL-FTILT.png" id="45_xyr3u"]
-[ext_resource type="Texture2D" uid="uid://bnmsawaw5xo0o" path="res://sprites/characters/stall/MOVES/STALL-HITSTUN.png" id="46_3c718"]
-[ext_resource type="Texture2D" uid="uid://b8rrju82pfvjl" path="res://sprites/characters/stall/MOVES/STALL-DOWNSPECIAL.png" id="46_ankqa"]
-[ext_resource type="Texture2D" uid="uid://vfoj6mguxo5l" path="res://sprites/characters/stall/MOVES/STALL-SPECIAL.png" id="46_xyr3u"]
-[ext_resource type="Texture2D" uid="uid://fhvkar7naxoi" path="res://sprites/characters/stall/MOVEMENT/STALL-TURNAROUND.png" id="47_wat77"]
-[ext_resource type="Texture2D" uid="uid://bkk3ishvkkes8" path="res://sprites/characters/stall/MOVES/STALL-UTILT.png" id="48_fvoql"]
-[ext_resource type="Texture2D" uid="uid://cqjdjwedf1l34" path="res://sprites/characters/stall/MOVES/STALL-UAIR.png" id="49_kw564"]
-[ext_resource type="Texture2D" uid="uid://cywhpo2fo8wjp" path="res://sprites/characters/stall/MOVEMENT/STALL-WALK.png" id="50_qyudg"]
-[ext_resource type="Texture2D" uid="uid://c3737eaeonxgh" path="res://sprites/characters/stall/MOVES/STALL-NUETRALSPECIAL.png" id="52_ievok"]
-[ext_resource type="Texture2D" uid="uid://dmjvxyvc6l7k0" path="res://sprites/characters/stall/MOVES/STALL-SIDESPECIAL.png" id="57_w8die"]
-[ext_resource type="Texture2D" uid="uid://di76kcurwqf8r" path="res://sprites/characters/stall/MOVES/STALL-UPSPECIAL.png" id="60_evxff"]
-[ext_resource type="Script" uid="uid://doieb8d6r2k3q" path="res://stuff/characters/stall/hackey_catcher.gd" id="64_bpbr6"]
+[ext_resource type="Script" uid="uid://bxt6cy68pdn55" path="res://scripts/characters/stall_character.gd" id="1_lo2ye"]
+[ext_resource type="FontFile" uid="uid://dq3ivvjy1lslp" path="res://font/miaow default.ttf" id="2_yi8jm"]
+[ext_resource type="Script" uid="uid://b5mw4udhfihtj" path="res://stuff/debug/label.gd" id="3_a7n8m"]
+[ext_resource type="AudioStream" uid="uid://dckhqsnsynhwp" path="res://sounds/kick.wav" id="4_n53ot"]
+[ext_resource type="Script" uid="uid://d2bauq2q5x7ed" path="res://scripts/player_input.gd" id="5_ot2tw"]
+[ext_resource type="Script" uid="uid://dqea64wcx8g37" path="res://scripts/components/player_state_machine.gd" id="6_50p4u"]
+[ext_resource type="Script" uid="uid://eqj4tsk1peib" path="res://scripts/states/stall/idle.gd" id="7_lo2ye"]
+[ext_resource type="Script" uid="uid://bis5myoyrdi05" path="res://scripts/states/stall/air.gd" id="8_lo2ye"]
+[ext_resource type="Script" uid="uid://c5xao725ffavr" path="res://scripts/states/generic/block.gd" id="8_uh3by"]
+[ext_resource type="Script" uid="uid://ddid1mlisirg" path="res://scripts/states/stall/crouch.gd" id="9_cwsfp"]
+[ext_resource type="Script" uid="uid://b5kk0aof20sh3" path="res://scripts/states/stall/jump.gd" id="10_2yf51"]
+[ext_resource type="Script" uid="uid://b1ec5nyr1rf15" path="res://scripts/states/stall/backflip.gd" id="11_orl8j"]
+[ext_resource type="Script" uid="uid://droan6oj5wels" path="res://scripts/states/stall/wall.gd" id="12_3m7lu"]
+[ext_resource type="Script" uid="uid://mi4k0v3qnumj" path="res://scripts/states/stall/dash.gd" id="14_y11q2"]
+[ext_resource type="Script" uid="uid://vvat87877580" path="res://scripts/states/stall/homing_dash.gd" id="15_wrxiv"]
+[ext_resource type="Script" uid="uid://cc202i261tlgw" path="res://scripts/states/stall/landing.gd" id="16_np0kt"]
+[ext_resource type="Script" uid="uid://cp2g8p8qgbru4" path="res://scripts/states/stall/walk.gd" id="17_02k13"]
+[ext_resource type="Script" uid="uid://l0mm4pbq5p8l" path="res://scripts/states/stall/initial_sprint.gd" id="18_ger76"]
+[ext_resource type="Script" uid="uid://bycncl213s3ie" path="res://scripts/states/stall/run.gd" id="19_ffyaa"]
+[ext_resource type="Script" uid="uid://ca67n8aoeigdo" path="res://scripts/states/stall/turn_around.gd" id="20_8pmjp"]
+[ext_resource type="Script" uid="uid://cf6gg6x8wbjwi" path="res://scripts/states/stall/super_run.gd" id="21_6iddl"]
+[ext_resource type="Script" uid="uid://t5wpgcb7vnyd" path="res://scripts/states/stall/skidding.gd" id="22_6ts5t"]
+[ext_resource type="Script" uid="uid://cq2xwxs0snpbj" path="res://scripts/states/stall/super_slide.gd" id="23_0sve6"]
+[ext_resource type="Script" uid="uid://df8tsff8hlm8i" path="res://scripts/states/stall/attack.gd" id="24_dkg53"]
+[ext_resource type="Script" uid="uid://dxt71pb74vh5p" path="res://scripts/states/stall/stall.gd" id="25_vushj"]
+[ext_resource type="Script" uid="uid://g2sdufx7cu6n" path="res://scripts/states/stall/stall_kick.gd" id="26_ritcd"]
+[ext_resource type="Script" uid="uid://d0b2tuem82x6p" path="res://scripts/states/stall/hit_stun.gd" id="27_u0ua8"]
+[ext_resource type="Script" uid="uid://dx2eiikkredv7" path="res://scripts/states/stall/special_serve.gd" id="28_remax"]
+[ext_resource type="PackedScene" uid="uid://cqojl1g04vwsm" path="res://stuff/characters/stall/hackey_sack.tscn" id="29_aj7hm"]
+[ext_resource type="PackedScene" uid="uid://ddfslqlgeoypg" path="res://particles/trail_fx.tscn" id="30_jn1rp"]
+[ext_resource type="Texture2D" uid="uid://bl55lrfkw1gl4" path="res://sprites/characters/stall/MOVEMENT/STALL-IDLE.png" id="31_qxfp6"]
+[ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/sprite.gd" id="32_pcswg"]
+[ext_resource type="Script" uid="uid://wex10hck3ngd" path="res://scripts/hitbox.gd" id="33_1qejm"]
+[ext_resource type="PackedScene" uid="uid://cg4flosl1w4qt" path="res://stuff/hit_fx.tscn" id="34_0mkpb"]
+[ext_resource type="Script" uid="uid://b4yq6amnog6xr" path="res://scripts/components/hurtbox.gd" id="35_owy2j"]
+[ext_resource type="Script" uid="uid://bxooyi46k70s2" path="res://scripts/components/player_block.gd" id="36_2d0rq"]
+[ext_resource type="Texture2D" uid="uid://d3ihahftvoqx5" path="res://sprites/characters/stall/block.png" id="37_42odk"]
+[ext_resource type="Texture2D" uid="uid://b4s5bcrjoj3md" path="res://sprites/characters/stall/MOVEMENT/STALL-BACKFLIP.png" id="38_rybs4"]
+[ext_resource type="Texture2D" uid="uid://cv0i7g7cs87y0" path="res://sprites/characters/stall/MOVES/STALL-BAIR.png" id="39_7i28h"]
+[ext_resource type="Texture2D" uid="uid://6x43ct26aumr" path="res://sprites/characters/stall/MOVES/STALL-BLOCK.png" id="40_0tw2i"]
+[ext_resource type="Texture2D" uid="uid://dexldu082yfj6" path="res://sprites/characters/stall/MOVEMENT/STALL-CROUCH.png" id="41_vbpka"]
+[ext_resource type="Texture2D" uid="uid://ccdt17huiuwvm" path="res://sprites/characters/stall/MOVES/STALL-DAIR.png" id="42_wqbih"]
+[ext_resource type="Texture2D" uid="uid://04cg3w0a7tdf" path="res://sprites/characters/stall/MOVEMENT/STALL-DASH.png" id="43_mev5s"]
+[ext_resource type="Texture2D" uid="uid://xhn6st1yqwyw" path="res://sprites/characters/stall/MOVES/STALL-DASHATTACK.png" id="44_u7otb"]
+[ext_resource type="Texture2D" uid="uid://be3uimtbxcg2v" path="res://sprites/characters/stall/MOVES/STALL-SLIDE.png" id="45_rhl7c"]
+[ext_resource type="Texture2D" uid="uid://b8rrju82pfvjl" path="res://sprites/characters/stall/MOVES/STALL-DOWNSPECIAL.png" id="46_qyufo"]
+[ext_resource type="Texture2D" uid="uid://bx1tcomjpbigr" path="res://sprites/characters/stall/MOVES/STALL-FAIR.png" id="47_sxpky"]
+[ext_resource type="Texture2D" uid="uid://cnynomptwkm6c" path="res://sprites/characters/stall/MOVEMENT/STALL-JUMPFALL.png" id="48_il7sm"]
+[ext_resource type="Texture2D" uid="uid://bnmsawaw5xo0o" path="res://sprites/characters/stall/MOVES/STALL-HITSTUN.png" id="49_c8ab1"]
+[ext_resource type="Texture2D" uid="uid://di4n32gblq1eu" path="res://sprites/characters/stall/MOVES/STALL-NAIR.png" id="50_x0msi"]
+[ext_resource type="Texture2D" uid="uid://dv2ekif86800g" path="res://sprites/characters/stall/MOVES/STALL-NKICK.png" id="51_18vfa"]
+[ext_resource type="Texture2D" uid="uid://c3737eaeonxgh" path="res://sprites/characters/stall/MOVES/STALL-NUETRALSPECIAL.png" id="52_mroro"]
+[ext_resource type="Texture2D" uid="uid://pnimnk34q5hk" path="res://sprites/characters/stall/MOVEMENT/STALL-WALL.png" id="53_kiowe"]
+[ext_resource type="Texture2D" uid="uid://bcntsyuq2oom7" path="res://sprites/characters/stall/MOVEMENT/STALL-RUN.png" id="54_1dorf"]
+[ext_resource type="Texture2D" uid="uid://dqr1h8dj7o0fm" path="res://sprites/characters/stall/MOVEMENT/STALL-INITDASH.png" id="55_wfura"]
+[ext_resource type="Texture2D" uid="uid://cnu8xk0vd7px4" path="res://sprites/characters/stall/MOVES/STALL-FTILT.png" id="56_ak0u7"]
+[ext_resource type="Texture2D" uid="uid://dmjvxyvc6l7k0" path="res://sprites/characters/stall/MOVES/STALL-SIDESPECIAL.png" id="57_s4uwo"]
+[ext_resource type="Texture2D" uid="uid://vfoj6mguxo5l" path="res://sprites/characters/stall/MOVES/STALL-SPECIAL.png" id="58_lwde7"]
+[ext_resource type="Texture2D" uid="uid://fhvkar7naxoi" path="res://sprites/characters/stall/MOVEMENT/STALL-TURNAROUND.png" id="59_cjwpm"]
+[ext_resource type="Texture2D" uid="uid://bkk3ishvkkes8" path="res://sprites/characters/stall/MOVES/STALL-UTILT.png" id="60_s2ewk"]
+[ext_resource type="Texture2D" uid="uid://di76kcurwqf8r" path="res://sprites/characters/stall/MOVES/STALL-UPSPECIAL.png" id="61_8padw"]
+[ext_resource type="Texture2D" uid="uid://cqjdjwedf1l34" path="res://sprites/characters/stall/MOVES/STALL-UAIR.png" id="62_qcdk1"]
+[ext_resource type="Texture2D" uid="uid://cywhpo2fo8wjp" path="res://sprites/characters/stall/MOVEMENT/STALL-WALK.png" id="63_k654p"]
+[ext_resource type="AudioStream" uid="uid://cvy7sd2sqxotu" path="res://sounds/dash.wav" id="64_qb0ga"]
+[ext_resource type="AudioStream" uid="uid://dojtu42gvjf7c" path="res://sounds/jump.wav" id="65_pqnrd"]
+[ext_resource type="AudioStream" uid="uid://b6cx0yte18dbu" path="res://sounds/walk.wav" id="66_gi1vw"]
+[ext_resource type="PackedScene" uid="uid://dxly1vyrpvnlg" path="res://stuff/water_detector.tscn" id="67_tcmq2"]
+[ext_resource type="Script" uid="uid://doieb8d6r2k3q" path="res://stuff/characters/stall/hackey_catcher.gd" id="68_f6awb"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnfj0"]
 playback_mode = 1
 random_pitch = 1.2
 streams_count = 1
-stream_0/stream = ExtResource("4_pbn0x")
+stream_0/stream = ExtResource("4_n53ot")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7defb"]
 radius = 3.0
 
-[sub_resource type="Gradient" id="Gradient_ievok"]
+[sub_resource type="Gradient" id="Gradient_lo2ye"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -182,7 +182,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("26_ofi12")]
+"values": [ExtResource("31_qxfp6")]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -247,7 +247,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("31_dkcv3")]
+"values": [ExtResource("38_rybs4")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -324,7 +324,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("32_n5mfw")]
+"values": [ExtResource("39_7i28h")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -351,7 +351,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("34_y5smf")]
+"values": [ExtResource("40_0tw2i")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -438,7 +438,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("33_dkcv3")]
+"values": [ExtResource("41_vbpka")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -515,7 +515,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("34_n5mfw")]
+"values": [ExtResource("42_wqbih")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -570,7 +570,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("35_j8neq")]
+"values": [ExtResource("43_mev5s")]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -649,7 +649,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("36_fg1bk")]
+"values": [ExtResource("44_u7otb")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -713,7 +713,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("37_ogg5k")]
+"values": [ExtResource("45_rhl7c")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -742,7 +742,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("46_ankqa")]
+"values": [ExtResource("46_qyufo")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -831,7 +831,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("38_wrohi")]
+"values": [ExtResource("47_sxpky")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -860,7 +860,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("39_qx8pq")]
+"values": [ExtResource("48_il7sm")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -900,7 +900,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("46_3c718")]
+"values": [ExtResource("49_c8ab1")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -954,7 +954,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("26_ofi12")]
+"values": [ExtResource("31_qxfp6")]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1009,7 +1009,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("39_qx8pq")]
+"values": [ExtResource("48_il7sm")]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1067,7 +1067,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("39_qx8pq")]
+"values": [ExtResource("48_il7sm")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1144,7 +1144,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("40_85qgt")]
+"values": [ExtResource("50_x0msi")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1245,7 +1245,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("41_eyxu5")]
+"values": [ExtResource("51_18vfa")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1274,7 +1274,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("52_ievok")]
+"values": [ExtResource("52_mroro")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1327,7 +1327,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("42_ddlya")]
+"values": [ExtResource("53_kiowe")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1356,7 +1356,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("39_qx8pq")]
+"values": [ExtResource("48_il7sm")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1424,7 +1424,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("43_k52sx")]
+"values": [ExtResource("54_1dorf")]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1465,7 +1465,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("44_eovm7")]
+"values": [ExtResource("55_wfura")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1542,7 +1542,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("45_xyr3u")]
+"values": [ExtResource("56_ak0u7")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1583,7 +1583,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("57_w8die")]
+"values": [ExtResource("57_s4uwo")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1665,7 +1665,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("46_xyr3u")]
+"values": [ExtResource("58_lwde7")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1732,7 +1732,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("46_xyr3u")]
+"values": [ExtResource("58_lwde7")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1817,7 +1817,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("47_wat77")]
+"values": [ExtResource("59_cjwpm")]
 }
 
 [sub_resource type="Animation" id="Animation_a2eoa"]
@@ -1870,7 +1870,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("48_fvoql")]
+"values": [ExtResource("60_s2ewk")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1899,7 +1899,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("60_evxff")]
+"values": [ExtResource("61_8padw")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1988,7 +1988,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("49_kw564")]
+"values": [ExtResource("62_qcdk1")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -2047,7 +2047,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("50_qyudg")]
+"values": [ExtResource("63_k654p")]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2107,19 +2107,19 @@ _data = {
 playback_mode = 1
 random_pitch = 1.1
 streams_count = 1
-stream_0/stream = ExtResource("6_iqidt")
+stream_0/stream = ExtResource("64_qb0ga")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b0gpc"]
 playback_mode = 1
 random_pitch = 1.1
 streams_count = 1
-stream_0/stream = ExtResource("7_28f3j")
+stream_0/stream = ExtResource("65_pqnrd")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xoaqs"]
 playback_mode = 1
 random_pitch = 1.1
 streams_count = 1
-stream_0/stream = ExtResource("8_b0gpc")
+stream_0/stream = ExtResource("66_gi1vw")
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_xoaqs"]
 properties/0/path = NodePath(".:position")
@@ -2180,7 +2180,7 @@ radius = 6.0
 collision_layer = 2
 collision_mask = 9
 platform_on_leave = 2
-script = ExtResource("1_rh03w")
+script = ExtResource("1_lo2ye")
 WALK_SPEED = 50.0
 RUN_SPEED = 80.0
 SUPER_RUN_SPEED = 130.0
@@ -2188,7 +2188,6 @@ ACCEL = 12.0
 AIR_ACCEL = 2.0
 AIR_FRICTION = 0.1
 AIR_SPEED = 70.0
-BASE_GRAVITY = 325.0
 FRICTION = 10.0
 FAST_FALL_SPEED = 100.0
 FULL_JUMP_VELOCITY = -135.0
@@ -2215,24 +2214,19 @@ offset_left = -39.0
 offset_top = -15.0
 offset_right = 39.0
 offset_bottom = -6.0
-theme_override_fonts/font = ExtResource("33_h1fg1")
+theme_override_fonts/font = ExtResource("2_yi8jm")
 theme_override_font_sizes/font_size = 8
 text = "state"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("3_pvedf")
+script = ExtResource("3_a7n8m")
 state_machine = NodePath("../StateMachine")
 
 [node name="kick_sfx" type="AudioStreamPlayer" parent="." unique_id=75147931]
 stream = SubResource("AudioStreamRandomizer_tnfj0")
 
 [node name="Input" type="Node" parent="." unique_id=1796739218]
-script = ExtResource("9_xoaqs")
-ABuffer = 12
-XBuffer = 12
-RShoulderBuffer = 1
-MaxTimeToSmash = 0.08
-NeutralZone = 0.3
+script = ExtResource("5_ot2tw")
 KeyboardToController = Dictionary[int, int]({
 67: 10,
 86: 1,
@@ -2240,104 +2234,105 @@ KeyboardToController = Dictionary[int, int]({
 90: 0
 })
 
-[node name="StateMachine" type="Node" parent="." unique_id=1011277442 node_paths=PackedStringArray("initial_state")]
-script = ExtResource("3_h1fg1")
-initial_state = NodePath("Idle")
+[node name="StateMachine" type="Node" parent="." unique_id=1011277442]
+script = ExtResource("6_50p4u")
 metadata/_custom_type_script = "uid://dqea64wcx8g37"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1343327746]
-script = ExtResource("3_uheho")
-metadata/_custom_type_script = "uid://c5g5ywuaxqxia"
-
-[node name="Block" type="Node" parent="StateMachine" unique_id=161431698 node_paths=PackedStringArray("block_node")]
-script = ExtResource("7_kv1kd")
-block_node = NodePath("../../block")
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1064509268]
+script = ExtResource("7_lo2ye")
+cancel_options = Array[StringName]([&"check_for_attack", &"check_for_jump", &"check_for_dash", &"check_for_special"])
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
+[node name="Air" type="Node" parent="StateMachine" unique_id=1676519202]
+script = ExtResource("8_lo2ye")
+cancel_options = Array[StringName]([&"check_for_jump", &"check_for_attack", &"check_for_dash", &"check_for_special"])
+metadata/_custom_type_script = "uid://cfeckji55nvtw"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=2010119442]
+script = ExtResource("19_ffyaa")
+metadata/_custom_type_script = "uid://cfeckji55nvtw"
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=2081149959]
+script = ExtResource("17_02k13")
+metadata/_custom_type_script = "uid://cfeckji55nvtw"
+
+[node name="Block" type="Node" parent="StateMachine" unique_id=305021368 node_paths=PackedStringArray("block_node")]
+script = ExtResource("8_uh3by")
+block_node = NodePath("../../block")
+metadata/_custom_type_script = "uid://b6pgpwsqmjlmr"
+
 [node name="Crouch" type="Node" parent="StateMachine" unique_id=398024005]
-script = ExtResource("5_j6qpu")
+script = ExtResource("9_cwsfp")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=1869937159]
-script = ExtResource("6_cw3q5")
+script = ExtResource("10_2yf51")
 max_jump_angle = 30.0
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Backflip" type="Node" parent="StateMachine" unique_id=1569283061]
-script = ExtResource("7_h1fg1")
+script = ExtResource("11_orl8j")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Wall" type="Node" parent="StateMachine" unique_id=1320119687]
-script = ExtResource("8_pvedf")
+script = ExtResource("12_3m7lu")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
-[node name="Air" type="Node" parent="StateMachine" unique_id=320035472]
-script = ExtResource("4_1fg0o")
-metadata/_custom_type_script = "uid://c5g5ywuaxqxia"
-
 [node name="Dash" type="Node" parent="StateMachine" unique_id=1847826418]
-script = ExtResource("10_pyp4g")
+script = ExtResource("14_y11q2")
 dash_time = 0.075
 end_air_drag = 4.0
 dash_end_time = 0.25
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="HomingDash" type="Node" parent="StateMachine" unique_id=449758628]
-script = ExtResource("11_ofi12")
+script = ExtResource("15_wrxiv")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Landing" type="Node" parent="StateMachine" unique_id=174123928]
-script = ExtResource("12_dkcv3")
-metadata/_custom_type_script = "uid://cfeckji55nvtw"
-
-[node name="Walk" type="Node" parent="StateMachine" unique_id=2081149959]
-script = ExtResource("13_n5mfw")
+script = ExtResource("16_np0kt")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="InitialSprint" type="Node" parent="StateMachine" unique_id=505694268]
-script = ExtResource("14_j8neq")
+script = ExtResource("18_ger76")
 run_speed_mult = 0.9
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
-[node name="Run" type="Node" parent="StateMachine" unique_id=2010119442]
-script = ExtResource("15_fg1bk")
-metadata/_custom_type_script = "uid://cfeckji55nvtw"
-
 [node name="TurnAround" type="Node" parent="StateMachine" unique_id=1211061490]
-script = ExtResource("16_ogg5k")
+script = ExtResource("20_8pmjp")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="SuperRun" type="Node" parent="StateMachine" unique_id=106985147]
-script = ExtResource("17_wrohi")
+script = ExtResource("21_6iddl")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Skidding" type="Node" parent="StateMachine" unique_id=578809599]
-script = ExtResource("18_qx8pq")
+script = ExtResource("22_6ts5t")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="SuperSlide" type="Node" parent="StateMachine" unique_id=1108188152]
-script = ExtResource("19_85qgt")
+script = ExtResource("23_0sve6")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=173677662]
-script = ExtResource("20_eyxu5")
+script = ExtResource("24_dkg53")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Stall" type="Node" parent="StateMachine" unique_id=249893201]
-script = ExtResource("21_h1fg1")
+script = ExtResource("25_vushj")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="StallKick" type="Node" parent="StateMachine" unique_id=273105267]
-script = ExtResource("22_pvedf")
+script = ExtResource("26_ritcd")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="HitStun" type="Node" parent="StateMachine" unique_id=884234951]
-script = ExtResource("26_ptdy0")
+script = ExtResource("27_u0ua8")
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="SpecialServe" type="Node" parent="StateMachine" unique_id=1133732992 node_paths=PackedStringArray("hackey_catch_collider")]
-script = ExtResource("27_hvu3b")
-hackey_scene = ExtResource("28_poxvi")
+script = ExtResource("28_remax")
+hackey_scene = ExtResource("29_aj7hm")
 serve_power = 65.0
 hackey_catch_collider = NodePath("../../hackey_catcher/CollisionShape2D")
 side_serve_vel = Vector2(80, -20)
@@ -2350,17 +2345,17 @@ visible = false
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_7defb")
 
-[node name="trail_fx" parent="." unique_id=1543670750 node_paths=PackedStringArray("target") instance=ExtResource("2_yi3w4")]
+[node name="trail_fx" parent="." unique_id=1543670750 node_paths=PackedStringArray("target") instance=ExtResource("30_jn1rp")]
 z_index = -1
-gradient = SubResource("Gradient_ievok")
+gradient = SubResource("Gradient_lo2ye")
 target = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=207018791]
 material = SubResource("ShaderMaterial_pbn0x")
-texture = ExtResource("26_ofi12")
+texture = ExtResource("31_qxfp6")
 hframes = 4
 region_rect = Rect2(0, 0, 372, 12)
-script = ExtResource("3_5hghs")
+script = ExtResource("32_pcswg")
 
 [node name="ball_holder" type="Node2D" parent="Sprite2D" unique_id=849700751]
 position = Vector2(5, 0)
@@ -2369,12 +2364,12 @@ position = Vector2(5, 0)
 position = Vector2(2, 0)
 collision_layer = 0
 collision_mask = 6
-script = ExtResource("3_xc1ee")
+script = ExtResource("33_1qejm")
 input = NodePath("../../Input")
 player = NodePath("../..")
 knockback = Vector2(0, -30)
 hit_stun = 60
-hit_fx_scene = ExtResource("4_wvly4")
+hit_fx_scene = ExtResource("34_0mkpb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/kick_box" unique_id=1257386779]
 shape = SubResource("CircleShape2D_tnfj0")
@@ -2392,7 +2387,7 @@ disabled = true
 [node name="hurtbox" type="Area2D" parent="Sprite2D" unique_id=332821347]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("33_4u6wc")
+script = ExtResource("35_owy2j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/hurtbox" unique_id=645970485]
 position = Vector2(0, 1)
@@ -2401,7 +2396,7 @@ shape = SubResource("CircleShape2D_txhq6")
 [node name="block" type="Node2D" parent="." unique_id=280026825 node_paths=PackedStringArray("player", "collider")]
 visible = false
 rotation = -1.5707964
-script = ExtResource("33_86jq0")
+script = ExtResource("36_2d0rq")
 player = NodePath("..")
 block_power = 65.0
 collider = NodePath("block_sprite/Area2D/CollisionShape2D")
@@ -2409,7 +2404,7 @@ collider = NodePath("block_sprite/Area2D/CollisionShape2D")
 [node name="block_sprite" type="Sprite2D" parent="block" unique_id=1000675665]
 position = Vector2(7, 0)
 rotation = 1.5707941
-texture = ExtResource("32_amlaw")
+texture = ExtResource("37_42odk")
 
 [node name="Area2D" type="Area2D" parent="block/block_sprite" unique_id=639482001]
 collision_layer = 2
@@ -2444,7 +2439,7 @@ replication_config = SubResource("SceneReplicationConfig_xoaqs")
 [node name="sync" type="MultiplayerSynchronizer" parent="." unique_id=1992928063]
 replication_config = SubResource("SceneReplicationConfig_b0gpc")
 
-[node name="water_detector" parent="." unique_id=708268714 instance=ExtResource("13_rh03w")]
+[node name="water_detector" parent="." unique_id=708268714 instance=ExtResource("67_tcmq2")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="water_detector" unique_id=61883729]
 position = Vector2(0, 1)
@@ -2453,7 +2448,7 @@ shape = SubResource("CircleShape2D_j1eso")
 [node name="hackey_catcher" type="Area2D" parent="." unique_id=568202185]
 collision_layer = 0
 collision_mask = 4
-script = ExtResource("64_bpbr6")
+script = ExtResource("68_f6awb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hackey_catcher" unique_id=730721530]
 position = Vector2(6, 0)

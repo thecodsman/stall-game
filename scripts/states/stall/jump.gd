@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 @export var max_jump_angle : float = 45 :
 	get(): return deg_to_rad(max_jump_angle)

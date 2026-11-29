@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 var stun_timer : int
 var rotation_direction : int = 1

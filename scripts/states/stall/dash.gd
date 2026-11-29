@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 @export var dash_time : float = 0.1
 @export var end_air_drag : float = 0.5

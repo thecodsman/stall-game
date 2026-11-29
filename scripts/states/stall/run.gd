@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
@@ -26,7 +26,7 @@ func physics_update(delta : float) -> void:
 		player.jumps = player.MAX_JUMPS
 	player.apply_gravity(delta)
 	check_for_jump()
-	check_for_drop_through()
+	player.check_for_drop_through()
 	check_for_attack()
 	check_for_special()
 	check_for_crouch()

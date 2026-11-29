@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 const dash_time : float = 0.4
 const initial_dash_mult : float = 0.65

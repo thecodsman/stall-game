@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 @export var di_power : float
 var prev_state : String
@@ -157,7 +157,7 @@ func physics_update(delta : float) -> void:
 			if player.is_on_floor(): finished.emit("Landing")
 	if player.anim.current_animation == "":
 		finished.emit("Idle")
-	check_for_fastfall()
+	player.check_for_fastfall()
 	if player.kick_box.can_cancel:
 		check_for_dash()
 		check_for_jump()

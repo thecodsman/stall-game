@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
@@ -21,8 +21,8 @@ func physics_update(delta : float) -> void:
 	if not is_side_input():
 		finished.emit("Idle")
 	player.apply_gravity(delta)
+	player.check_for_drop_through()
 	check_for_jump()
-	check_for_drop_through()
 	check_for_attack()
 	check_for_special()
 	check_for_crouch()

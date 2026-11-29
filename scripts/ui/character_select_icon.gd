@@ -16,6 +16,7 @@ class_name CharacterSelectIcon extends Panel
 		if locked: sprite.modulate = Color.BLACK
 		else: sprite.modulate = Color.WHITE
 @export var portrait : Texture2D
+@export var character_scene : PackedScene
 var focusing : PackedInt32Array = []
 var selected : PackedInt32Array = []
 var border_color : Color = Globals.GRAY :

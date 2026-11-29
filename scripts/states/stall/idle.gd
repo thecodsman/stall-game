@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 var direction : float
 

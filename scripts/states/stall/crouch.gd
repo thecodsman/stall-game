@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 var crouch_friction : float = 6
 
@@ -12,6 +12,6 @@ func physics_update(delta : float) -> void:
 	if not player.is_on_floor(): finished.emit("Air")
 	check_for_attack()
 	if check_for_jump(false): player.jump = player.Jump.SUPER
+	player.check_for_drop_through()
 	check_for_special()
-	check_for_drop_through()
 	check_for_block()

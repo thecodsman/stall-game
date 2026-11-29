@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
@@ -9,12 +9,9 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 
 
 func physics_update(delta : float) -> void:
-	check_for_drop_through()
-	check_for_attack()
-	check_for_dash()
-	check_for_jump()
-	check_for_special()
-	check_for_fastfall()
+	player.check_for_drop_through()
+	player.check_for_fastfall()
+	check_for_cancel_options()
 	player.apply_gravity(delta)
 	if player.in_water:
 		player.jumps = 1

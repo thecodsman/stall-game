@@ -8,6 +8,7 @@ signal entered_stage
 @export var default_wall_shader : Material
 @export var GRAY : Color
 @onready var current_player_colors : PackedColorArray
+var selected_characters : Array[PackedScene]
 var camera : Camera2D
 var is_online : bool = false
 var registered_controllers : Array[int] ## array of device ids

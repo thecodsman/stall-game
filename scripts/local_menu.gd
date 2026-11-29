@@ -8,6 +8,7 @@ func _ready() -> void:
 	Globals.registered_controllers.clear()
 	Globals.scores.clear()
 	Globals.current_player_colors.clear()
+	Globals.selected_characters.clear()
 	character_select.player_selection_changed.connect(_on_player_selection_changed)
 	character_select.character_selected.connect(func(player : int) -> void:
 		player_boxes.get_child(player).character_selected = true
@@ -66,6 +67,7 @@ func register_player(device : int) -> void:
 		colorI = wrapi(colorI + 1, 0, Globals.available_colors.size())
 		color = Globals.available_colors[colorI]
 	Globals.current_player_colors.append(color)
+	Globals.selected_characters.append(null)
 	player_box.color = color
 	player_box.player_joined = true
 	player_boxes.get_child(clampi(Globals.registered_controllers.size() + 1, 0, 4)).show()

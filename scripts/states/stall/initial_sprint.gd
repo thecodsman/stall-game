@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 @export var run_speed_mult : float = 0.5
 var run_dash_timer : Timer = Timer.new()

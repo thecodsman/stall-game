@@ -1,11 +1,11 @@
 class_name PlayerInput extends Node
 
-@export var ABuffer : int
-@export var XBuffer : int
-@export var RShoulderBuffer : int
-@export var MaxTimeToSmash : float
+@export var ABuffer : int = 12
+@export var XBuffer : int = 12
+@export var RShoulderBuffer : int = 1
+@export var MaxTimeToSmash : float = 0.08
 @export var DeadZone : float = 0.09 ## whats considered zeroed
-@export var NeutralZone : float = 0.15 ## whats considered "Neutral"
+@export var NeutralZone : float = 0.3 ## whats considered "Neutral"
 @export var KeyboardToController : Dictionary[Key,JoyButton]
 var is_keyboard : bool = false
 var neutral : bool = false

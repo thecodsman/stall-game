@@ -136,6 +136,7 @@ func select_character(player : int) -> void:
 	selected[player] = focusing[player]
 	focusing[player].focusing.erase(player)
 	focusing[player] = null
+	Globals.selected_characters[player] = selected[player].character_scene
 	character_selected.emit(player)
 
 

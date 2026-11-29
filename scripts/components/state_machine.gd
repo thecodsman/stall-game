@@ -2,7 +2,7 @@ class_name StateMachineComponent extends Node
 
 
 @export var initial_state : StateComponent
-@onready var state : StateComponent = (func get_initial_state() -> PlayerState:
+@onready var state : StateComponent = (func get_initial_state() -> StateComponent:
 	return initial_state if initial_state != null else get_child(0)
 ).call()
 
@@ -32,4 +32,3 @@ func _go_to_next_state(target_state : String, data : Dictionary = {}) -> void:
 	state.exit()
 	state = get_node(target_state)
 	state.enter(previous_state, data)
-

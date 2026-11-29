@@ -1,4 +1,4 @@
-extends PlayerState
+extends StallCharacterState
 
 var on_wall_prev_frame : bool = false
 
