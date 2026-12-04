@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dkjlt5gulpyk4" path="res://sprites/background6.png" id="5_e6u38"]
 [ext_resource type="Shader" uid="uid://cnmmbffq7sy4t" path="res://shaders/shadow.gdshader" id="5_l51q2"]
 [ext_resource type="TileSet" uid="uid://b3hod6rec8s2t" path="res://stuff/tile_set.tres" id="7_l51q2"]
-[ext_resource type="PackedScene" uid="uid://brh0j5uih2n1d" path="res://stuff/characters/stall/stall_character.tscn" id="8_owvx3"]
+[ext_resource type="PackedScene" uid="uid://xrj3n3koq8xw" path="res://stuff/characters/crawl_character/crawl_character.tscn" id="8_0vnll"]
 
 [sub_resource type="Gradient" id="Gradient_l51q2"]
 offsets = PackedFloat32Array(0.58566976)
@@ -59,10 +59,9 @@ shader_parameter/background_color = Color(0, 1, 0, 1)
 shader_parameter/shadow_color = Color(0, 0, 0, 1)
 shader_parameter/offset_in_pixels = Vector2(1, 1)
 
-[node name="stage" type="Node2D" unique_id=246666738 node_paths=PackedStringArray("players", "ball")]
+[node name="stage" type="Node2D" unique_id=246666738 node_paths=PackedStringArray("players")]
 script = ExtResource("1_0vnll")
-players = [NodePath("SubViewportContainer/game/1"), NodePath("")]
-ball = NodePath("")
+players = [NodePath("SubViewportContainer/game/0")]
 score_line_scene = ExtResource("2_l51q2")
 stage_size = Vector2(674, 96)
 
@@ -153,11 +152,11 @@ tile_map_data = PackedByteArray("AAAAAP//AQAAAAAAAAABAP//AQABAAAAAAACAP//AQABAAA
 tile_set = ExtResource("7_l51q2")
 physics_quadrant_size = 1
 
-[node name="1" parent="SubViewportContainer/game" unique_id=258011050 instance=ExtResource("8_owvx3")]
-self_modulate = Color(0.160784, 0.682353, 1, 1)
-position = Vector2(188, 82)
+[node name="0" parent="SubViewportContainer/game" unique_id=1099503630 instance=ExtResource("8_0vnll")]
+position = Vector2(185, 78)
 
-[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/game/1" unique_id=1058287040]
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/game/0" unique_id=1058287040]
+position = Vector2(3, 4)
 limit_left = 0
 limit_top = 0
 limit_right = 672

@@ -10,7 +10,7 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 
 func physics_update(delta : float) -> void:
 	direction = player.input.direction.x
-	player.velocity.x = lerpf(player.velocity.x, 0, player.FRICTION*delta)
+	player.velocity = player.velocity.lerp(Vector2.ZERO, player.FRICTION*delta)
 	player.apply_gravity(delta)
 	var side_input : bool = (
 			abs(angle_difference(player.input.direction.angle(), 0)) < PI/4 ||

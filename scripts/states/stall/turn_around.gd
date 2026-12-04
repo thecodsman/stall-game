@@ -13,6 +13,5 @@ func physics_update(delta : float) -> void:
 	if player.anim.current_animation == "":
 		player.sprite.scale.x *= -1
 		finished.emit("Run")
-
 	player.spawn_smoke(Vector2(0,4))
 
