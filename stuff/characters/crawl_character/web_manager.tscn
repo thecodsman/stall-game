@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dhyo1t36a635h"]
+
+[ext_resource type="Script" uid="uid://c24t7stkm8kvp" path="res://scripts/characters/crawl/web_manager.gd" id="1_7cyk4"]
+
+[node name="web-manager" type="Node2D" unique_id=1648890550]
+script = ExtResource("1_7cyk4")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1537644822]
+target_position = Vector2(1000, 0)

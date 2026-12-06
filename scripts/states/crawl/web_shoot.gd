@@ -1,0 +1,17 @@
+extends CrawlCharacterState
+
+
+func enter(_previous_state : String, _data : Dictionary = {}) -> void:
+	player.anim.play("web_shoot")
+	player.web_manager.rotation = player.input.direction.angle()
+	player.web_manager.shoot_web()
+
+
+func physics_update(delta : float) -> void:
+	if player.is_on_floor():
+		player.velocity = player.velocity.lerp(Vector2.ZERO, player.FRICTION * delta)
+	else:
+		player.velocity = player.velocity.lerp(Vector2.ZERO, player.AIR_FRICTION * delta)
+		player.apply_gravity(delta)
+	if player.anim.current_animation == "":
+		finished.emit("Idle")

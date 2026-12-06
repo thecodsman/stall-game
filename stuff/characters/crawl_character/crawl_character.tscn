@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xrj3n3koq8xw"]
 
-[ext_resource type="Script" uid="uid://xyom3dwxasgb" path="res://scripts/characters/crawl_character.gd" id="1_ye3ig"]
+[ext_resource type="Script" uid="uid://xyom3dwxasgb" path="res://scripts/characters/crawl/crawl_character.gd" id="1_ye3ig"]
 [ext_resource type="Script" uid="uid://dqea64wcx8g37" path="res://scripts/components/player_state_machine.gd" id="2_tjy8u"]
 [ext_resource type="Texture2D" uid="uid://dd7gb88u1r2fm" path="res://sprites/characters/crawl/MOVEMENT/IDLE.png" id="3_5h33a"]
 [ext_resource type="Script" uid="uid://uxcf8fewp60k" path="res://scripts/states/crawl/idle.gd" id="3_nif8q"]
@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://en36tnjihbjp" path="res://scripts/states/crawl/initial_sprint.gd" id="9_g2iln"]
 [ext_resource type="Script" uid="uid://q18d5pdpj5s1" path="res://scripts/states/crawl/run.gd" id="10_ouihb"]
 [ext_resource type="Script" uid="uid://dn1nhg6r36dkk" path="res://scripts/states/crawl/turn_around.gd" id="11_hwxfs"]
+[ext_resource type="Script" uid="uid://crian65vx0val" path="res://scripts/states/crawl/web_shoot.gd" id="12_7ibwu"]
+[ext_resource type="Script" uid="uid://x8m7tun3usfp" path="res://scripts/states/crawl/on_web.gd" id="13_kna5x"]
+[ext_resource type="PackedScene" uid="uid://dhyo1t36a635h" path="res://stuff/characters/crawl_character/web_manager.tscn" id="14_5dvny"]
 [ext_resource type="Texture2D" uid="uid://dl2f1uo35p2ye" path="res://sprites/characters/crawl/MOVEMENT/JUMP.png" id="14_06xyy"]
 [ext_resource type="Texture2D" uid="uid://r1ld7l0tl5mv" path="res://sprites/characters/crawl/MOVEMENT/INITIAL_SPRINT.png" id="14_12e4p"]
 [ext_resource type="Script" uid="uid://bxooyi46k70s2" path="res://scripts/components/player_block.gd" id="14_w7f8a"]
@@ -23,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://d3ihahftvoqx5" path="res://sprites/characters/stall/block.png" id="15_pj5q1"]
 [ext_resource type="FontFile" uid="uid://dq3ivvjy1lslp" path="res://font/miaow default.ttf" id="16_pj5q1"]
 [ext_resource type="Script" uid="uid://b5mw4udhfihtj" path="res://stuff/debug/label.gd" id="17_g2iln"]
+[ext_resource type="Texture2D" uid="uid://c4yk4eeumxxr7" path="res://sprites/characters/crawl/MOVES/WEB-SHOOT.png" id="18_fgjyj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_txhq6"]
 radius = 2.0
@@ -356,6 +360,47 @@ tracks/2/keys = {
 [sub_resource type="Animation" id="Animation_06xyy"]
 resource_name = "walk"
 
+[sub_resource type="Animation" id="Animation_5dvny"]
+resource_name = "web_shoot"
+length = 0.4000100059606135
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("18_fgjyj")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dwc3q"]
 _data = {
 &"RESET": SubResource("Animation_81gpl"),
@@ -366,10 +411,11 @@ _data = {
 &"run": SubResource("Animation_7ibwu"),
 &"run_dash": SubResource("Animation_g2iln"),
 &"turn_around": SubResource("Animation_hwxfs"),
-&"walk": SubResource("Animation_06xyy")
+&"walk": SubResource("Animation_06xyy"),
+&"web_shoot": SubResource("Animation_5dvny")
 }
 
-[sub_resource type="Gradient" id="Gradient_pj5q1"]
+[sub_resource type="Gradient" id="Gradient_kna5x"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -388,8 +434,9 @@ stream_0/stream = ExtResource("7_c4do5")
 radius = 3.9999976
 height = 22.0
 
-[node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx")]
+[node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("web_manager", "input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx")]
 script = ExtResource("1_ye3ig")
+web_manager = NodePath("web-manager")
 ACCEL = 12.0
 AIR_ACCEL = 3.0
 AIR_FRICTION = 0.01
@@ -411,6 +458,9 @@ kick_box = NodePath("HitBox")
 jump_sfx = NodePath("jump_sfx")
 metadata/_custom_type_script = "uid://diphu85ebmxnh"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086879783]
+shape = SubResource("CircleShape2D_txhq6")
+
 [node name="state-machine" type="Node" parent="." unique_id=1934587860 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_tjy8u")
 initial_state = NodePath("Idle")
@@ -418,12 +468,12 @@ metadata/_custom_type_script = "uid://dqea64wcx8g37"
 
 [node name="Idle" type="Node" parent="state-machine" unique_id=1284714027]
 script = ExtResource("3_nif8q")
-cancel_options = Array[StringName]([&"check_for_jump", &"check_for_block"])
+cancel_options = Array[StringName]([&"check_for_jump", &"check_for_block", &"check_for_special"])
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Air" type="Node" parent="state-machine" unique_id=1092065502]
 script = ExtResource("4_ouihb")
-cancel_options = Array[StringName]([&"check_for_jump"])
+cancel_options = Array[StringName]([&"check_for_jump", &"check_for_special"])
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Landing" type="Node" parent="state-machine" unique_id=2136541448]
@@ -432,7 +482,7 @@ metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Walk" type="Node" parent="state-machine" unique_id=1338320046]
 script = ExtResource("6_knmtr")
-cancel_options = Array[StringName]([&"check_for_jump"])
+cancel_options = Array[StringName]([&"check_for_jump", &"check_for_special"])
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Jump" type="Node" parent="state-machine" unique_id=1945855927]
@@ -457,6 +507,15 @@ metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 script = ExtResource("11_hwxfs")
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
+[node name="WebShoot" type="Node" parent="state-machine" unique_id=659486063]
+script = ExtResource("12_7ibwu")
+metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
+
+[node name="OnWeb" type="Node" parent="state-machine" unique_id=1961734688]
+script = ExtResource("13_kna5x")
+rebound_force = 100.0
+metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
+
 [node name="Input" type="Node" parent="." unique_id=742429617]
 script = ExtResource("3_tu4vx")
 KeyboardToController = Dictionary[int, int]({
@@ -467,8 +526,11 @@ KeyboardToController = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://d2bauq2q5x7ed"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086879783]
-shape = SubResource("CircleShape2D_txhq6")
+[node name="web-manager" parent="." unique_id=1648890550 instance=ExtResource("14_5dvny")]
+visible = false
+position = Vector2(0, -2)
+web_shoot_speed = 6.0
+pixels_per_point = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318694661]
 texture = ExtResource("3_5h33a")
@@ -479,7 +541,7 @@ hframes = 8
 libraries/ = SubResource("AnimationLibrary_dwc3q")
 
 [node name="trail_fx" parent="." unique_id=130092239 node_paths=PackedStringArray("target") instance=ExtResource("5_dwc3q")]
-gradient = SubResource("Gradient_pj5q1")
+gradient = SubResource("Gradient_kna5x")
 target = NodePath("..")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1370936051]
@@ -532,3 +594,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("17_g2iln")
 state_machine = NodePath("../state-machine")
+
+[connection signal="connected" from="web-manager" to="." method="_on_web_connected"]

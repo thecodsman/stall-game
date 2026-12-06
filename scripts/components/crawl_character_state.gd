@@ -16,3 +16,9 @@ func check_for_block() -> bool:
 	var should_block : bool = player.input.is_joy_button_pressed(JOY_BUTTON_LEFT_SHOULDER)
 	if should_block: finished.emit("Block")
 	return should_block
+
+
+func check_for_special() -> bool:
+	var special : bool = player.input.is_joy_button_pressed(JOY_BUTTON_B)
+	if special: finished.emit("WebShoot")
+	return special
