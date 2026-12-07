@@ -5,12 +5,15 @@ extends CrawlCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
+	player.jumps = 1
 	player.anim.play("on_web")
 	await get_tree().physics_frame
 	player.anim.pause()
 
 
 func physics_update(delta : float) -> void:
+	if not player.on_web:
+		finished.emit("Air")
 	check_for_special()
 	check_for_jump()
 	var distance : Vector2 = (player.web_connection - player.global_position)

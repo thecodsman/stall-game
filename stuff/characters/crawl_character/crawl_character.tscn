@@ -499,7 +499,7 @@ _data = {
 &"web_shoot": SubResource("Animation_5dvny")
 }
 
-[sub_resource type="Gradient" id="Gradient_kna5x"]
+[sub_resource type="Gradient" id="Gradient_b5wwr"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -625,7 +625,7 @@ hframes = 8
 libraries/ = SubResource("AnimationLibrary_dwc3q")
 
 [node name="trail_fx" parent="." unique_id=130092239 node_paths=PackedStringArray("target") instance=ExtResource("5_dwc3q")]
-gradient = SubResource("Gradient_kna5x")
+gradient = SubResource("Gradient_b5wwr")
 target = NodePath("..")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1370936051]
@@ -680,3 +680,4 @@ script = ExtResource("17_g2iln")
 state_machine = NodePath("../state-machine")
 
 [connection signal="connected" from="web-manager" to="." method="_on_web_connected"]
+[connection signal="disconnected" from="web-manager" to="." method="_on_web_disconnected"]

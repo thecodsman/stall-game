@@ -7,6 +7,8 @@ extends CrawlCharacterState
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("jump")
+	if not player.is_on_floor():
+		player.web_manager.retract()
 
 
 func physics_update(delta : float) -> void:

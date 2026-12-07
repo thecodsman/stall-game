@@ -63,3 +63,7 @@ func _on_web_connected(connection_position: Vector2) -> void:
 	on_web = true
 	web_connection = connection_position
 	web_length = (connection_position - global_position).length()
+
+
+func _on_web_disconnected() -> void:
+	on_web = false

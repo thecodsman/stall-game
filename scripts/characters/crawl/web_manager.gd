@@ -2,6 +2,7 @@ class_name WebManager
 extends Node2D
 
 signal connected(connection_position : Vector2)
+signal disconnected()
 
 @export var web_shoot_speed : float = 8
 @export var shooting_wave_amplitude : float = 3
@@ -31,11 +32,25 @@ func shoot_web() -> void:
 	web_visual_point = global_position
 	wave  = {
 		"amplitude" : 1,
-		"freq1" : randf_range(0.025,0.2),
+		"freq1" : randf_range(0.025,0.25),
 		"offset1": randf_range(-PI,PI),
-		"freq2" : randf_range(0.025,0.2),
+		"freq2" : randf_range(0.025,0.25),
 		"offset2": randf_range(-PI,PI),
-		"freq3" : randf_range(0.025,0.2),
+		"freq3" : randf_range(0.025,0.25),
+		"offset3": randf_range(-PI,PI),
+		}
+
+
+func retract() -> void:
+	disconnected.emit()
+	state = State.RETRACTING
+	wave  = {
+		"amplitude" : 1,
+		"freq1" : randf_range(-0.5,0.5),
+		"offset1": randf_range(-PI,PI),
+		"freq2" : randf_range(-0.5,0.5),
+		"offset2": randf_range(-PI,PI),
+		"freq3" : randf_range(-0.5,0.5),
 		"offset3": randf_range(-PI,PI),
 		}
 
@@ -57,6 +72,11 @@ func _process(delta: float) -> void:
 					connected.emit(connected_point)
 					timer.queue_free()
 					)
+		State .RETRACTING:
+			web_visual_point = web_visual_point.move_toward(global_position, total_line_length * web_shoot_speed * delta)
+			if (web_visual_point - global_position).length() < 1:
+				state = State.RETRACTED
+				hide()
 	queue_redraw()
 
 
@@ -72,7 +92,7 @@ func _draw() -> void:
 		State.SHOOTING:
 			for i : int in point_count:
 				var wave_pos : float = (local_web_visual_point.length() / point_count) * (point_count - i)
-				var pos : Vector2 = (local_web_visual_point / point_count) * (i)
+				var pos : Vector2 = (local_web_visual_point / point_count) * i
 				#var x : float = (local_web_visual_point.length() / point_count) * (i)
 				var sine_offset : float = (
 					(sin(wave_pos * wave.freq1 + wave.offset1) +
@@ -85,13 +105,28 @@ func _draw() -> void:
 				points.append(pos)
 		State.RECOILING:
 			for i : int in point_count:
-				var pos : Vector2 = (local_connected_point / point_count) * (i)
+				var pos : Vector2 = (local_connected_point / point_count) * i
 				var sine_offset : float = sin(pos.length() / (total_line_length / PI)) * recoil_wave_amplitude
 				pos += Vector2(0, sine_offset).rotated(local_web_visual_point.angle())
 				points.append(pos)
-		_:
+		State.CONNECTED:
 			points = [
 				Vector2(0, 0),
 				local_connected_point
 				]
+		State.RETRACTING:
+			for i : int in point_count:
+				var pos : Vector2 = (local_web_visual_point / point_count) * i
+				var sine_amp : float = 1 - (local_web_visual_point.length() / local_connected_point.length())
+				var progress : float = 1 - (pos.length() / local_web_visual_point.length())
+				var wave_pos : float = pos.length()
+				var sine_offset : float = (
+					sin(wave_pos * wave.freq1) +
+					sin(wave_pos * wave.freq2) +
+					sin(wave_pos * wave.freq3)
+					) * (sine_amp * progress * 12)
+				pos += Vector2(0, sine_offset).rotated(local_web_visual_point.angle())
+				if i == 0:
+					pos = Vector2.ZERO
+				points.append(pos)
 	draw_polyline(points, Color.WHITE, -1.0, false)
