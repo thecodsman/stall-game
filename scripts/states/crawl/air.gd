@@ -2,7 +2,7 @@ extends CrawlCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
-	if player.on_web:
+	if player.on_web == true:
 		finished.emit("OnWeb")
 		return
 	if player.anim.current_animation == "idle": player.anim.play("fall")

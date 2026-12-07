@@ -5,22 +5,31 @@ extends CrawlCharacterState
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
-	# play animation
-	pass
+	player.anim.play("on_web")
+	await get_tree().physics_frame
+	player.anim.pause()
 
 
 func physics_update(delta : float) -> void:
 	check_for_special()
 	check_for_jump()
 	var distance : Vector2 = (player.web_connection - player.global_position)
+	player.sprite.rotation = distance.angle() + (PI / 2)
 	if player.input.direction.x: player.move(delta, player.air_accel, player.air_speed, false)
+	if player.input.direction.y:
+		player.web_length += player.web_lengthen_speed * delta * player.input.direction.y
+		if not player.anim.is_playing():
+			player.anim.play()
+	elif player.anim.is_playing():
+		player.anim.pause()
 	player.velocity = player.velocity.lerp(Vector2.ZERO, player.AIR_FRICTION * delta)
 	player.apply_gravity(delta)
 	var web_length_delta : float = distance.length() - player.web_length
 	if web_length_delta > 0:
 		var force : Vector2 = -player.velocity.project(distance)
+		force += (Vector2(rebound_force, 0).rotated(distance.angle()) * web_length_delta * distance_force_mult)
 		if force.angle() == distance.angle():
-			player.velocity += force + (Vector2(rebound_force, 0).rotated(distance.angle()) * web_length_delta * distance_force_mult)
+			player.velocity += force
 	if player.is_on_floor() && player.velocity.length() >= 0:
 		player.spawn_smoke.rpc(Vector2(0,4))
 		finished.emit("Landing")

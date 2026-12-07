@@ -12,9 +12,10 @@ enum State {
 	SHOOTING,
 	RECOILING,
 	CONNECTED,
-	RETRACTING
+	RETRACTING,
+	RETRACTED
 	}
-var state : State = State.SHOOTING
+var state : State = State.RETRACTED
 var connected_point : Vector2
 var web_visual_point : Vector2
 var wave : Dictionary[String, float]
@@ -31,8 +32,11 @@ func shoot_web() -> void:
 	wave  = {
 		"amplitude" : 1,
 		"freq1" : randf_range(0.025,0.2),
+		"offset1": randf_range(-PI,PI),
 		"freq2" : randf_range(0.025,0.2),
+		"offset2": randf_range(-PI,PI),
 		"freq3" : randf_range(0.025,0.2),
+		"offset3": randf_range(-PI,PI),
 		}
 
 
@@ -42,7 +46,7 @@ func _process(delta: float) -> void:
 	match state:
 		State.SHOOTING:
 			web_visual_point = web_visual_point.move_toward(connected_point, total_line_length * web_shoot_speed * delta)
-			if (web_visual_point - connected_point).length() < 4:
+			if (web_visual_point - connected_point).length() < 1:
 				state = State.RECOILING
 				var timer : Timer = Timer.new()
 				add_child(timer)
@@ -63,22 +67,28 @@ func _draw() -> void:
 	var total_line_length : float = local_connected_point.length()
 	var point_count : int = int(total_line_length / pixels_per_point)
 	var points : PackedVector2Array = []
-	recoil_wave_amplitude = randf_range(-2,2)
+	recoil_wave_amplitude = randf_range(-4,4)
 	match state:
 		State.SHOOTING:
 			for i : int in point_count:
 				var wave_pos : float = (local_web_visual_point.length() / point_count) * (point_count - i)
-				var x : float = (local_web_visual_point.length() / point_count) * (i)
-				var y : float = (sin(wave_pos * wave.freq1) + sin(wave_pos * wave.freq2) + sin(wave_pos * wave.freq3)) * shooting_wave_amplitude
+				var pos : Vector2 = (local_web_visual_point / point_count) * (i)
+				#var x : float = (local_web_visual_point.length() / point_count) * (i)
+				var sine_offset : float = (
+					(sin(wave_pos * wave.freq1 + wave.offset1) +
+					sin(wave_pos * wave.freq2 + wave.offset2) +
+					sin(wave_pos * wave.freq3 + wave.offset3)
+					) * shooting_wave_amplitude)
+				pos += Vector2(0, sine_offset).rotated(local_web_visual_point.angle())
 				if i == 0:
-					x = 0
-					y = 0
-				points.append(Vector2(x, y))
+					pos = Vector2.ZERO
+				points.append(pos)
 		State.RECOILING:
 			for i : int in point_count:
-				var x : float = (total_line_length / point_count) * (i)
-				var y : float = sin(x / (total_line_length / PI)) * recoil_wave_amplitude
-				points.append(Vector2(x, y))
+				var pos : Vector2 = (local_connected_point / point_count) * (i)
+				var sine_offset : float = sin(pos.length() / (total_line_length / PI)) * recoil_wave_amplitude
+				pos += Vector2(0, sine_offset).rotated(local_web_visual_point.angle())
+				points.append(pos)
 		_:
 			points = [
 				Vector2(0, 0),

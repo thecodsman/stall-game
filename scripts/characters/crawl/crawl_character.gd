@@ -11,13 +11,13 @@ var web_length : float
 
 func move(delta : float, accel : float = ACCEL, speed : float = RUN_SPEED, flip : bool = true) -> float:
 	direction = input.direction.x
-	# velocity to add to relative x velocity
 	var vel : float
 	vel = direction * speed
 	var facing_direction : float = sign(vel)
 	if vel && flip == true && facing_direction != 0: sprite.scale.x = facing_direction
 	if is_on_floor():
 		velocity = velocity.lerp(vel * side_direction, accel*delta)
+		web_length = (web_connection - global_position).length()
 	else:
 		velocity.x = lerpf(velocity.x, vel, accel*delta)
 	return facing_direction
