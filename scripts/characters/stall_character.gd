@@ -28,26 +28,9 @@ enum Attack {
 var attack : Attack
 
 
-
-@rpc("any_peer", "call_local", "reliable") # any peer so the host can set peers settings
-func set_location(pos : Vector2) -> void:
-	global_position = pos
-
-
-func _enter_tree() -> void:
-	if Globals.is_online:
-		var _id : int = int(name)
-		set_multiplayer_authority(_id)
-		input.set_multiplayer_authority(_id)
-	else:
-		set_multiplayer_authority(1)
-	$server_sync.set_multiplayer_authority(1)
-
-
 func _ready() -> void:
-	sprite.self_modulate = self_modulate
+	super()
 	kick_box.hit.connect(_on_hit)
-	input.device_index = controller_index
 	#process_state = (get_multiplayer_authority() == multiplayer.get_unique_id())
 
 
@@ -163,22 +146,6 @@ func stall_ball(ball_path : NodePath) -> void:
 	is_ball_stalled = true
 	ball.global_position = ball_holder.global_position
 	apply_ball_ownership(ball_path)
-
-
-@rpc("authority", "call_local", "unreliable")
-func spawn_afterimage(time : float = 0.1) -> void:
-	var after_image : Sprite2D = Sprite2D.new()
-	after_image.texture = sprite.texture
-	after_image.hframes = sprite.hframes
-	after_image.frame = sprite.frame
-	after_image.scale = sprite.scale
-	after_image.rotation = sprite.rotation + rotation
-	after_image.global_position = global_position
-	var tween : Tween = after_image.create_tween()
-	get_parent().add_child(after_image)
-	after_image.modulate = self_modulate
-	tween.tween_property(after_image, "self_modulate", Color(1,1,1, self_modulate.a), time)
-	tween.tween_callback(after_image.queue_free)
 
 
 func _on_water_detector_water_entered() -> void:

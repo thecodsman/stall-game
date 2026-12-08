@@ -12,7 +12,7 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.spawn_smoke(Vector2(0,4))
 	player.velocity += Vector2(sign(player.direction) * player.RUN_SPEED * run_speed_mult, 0).rotated(player.side_direction.angle())
 	if sign(player.velocity.x) == 0: return
-	player.sprite.scale.x = sign(player.velocity.x)
+	player.sprite.scale.x = sign(player.velocity.rotated(-player.side_direction.angle()).x)
 
 
 func physics_update(delta : float) -> void:
@@ -33,8 +33,6 @@ func physics_update(delta : float) -> void:
 		if check_for_jump(false): player.jump = player.Jump.HYPER
 	else:
 		check_for_jump()
-	#check_for_super_run()
-	# if check_for_attack(): player.attack = player.Attack.DASH
 	check_for_block()
 	if not player.input.just_smashed(): return
 	player.sprite.scale.x = sign(player.direction)

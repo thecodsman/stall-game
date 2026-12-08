@@ -83,3 +83,19 @@ func _on_web_connected(connection_position: Vector2) -> void:
 func _on_web_disconnected() -> void:
 	on_web = false
 	is_zipping = false
+
+
+func _on_water_detector_water_entered() -> void:
+	gravity = WATER_GRAVITY
+	air_accel = WATER_ACCEL
+	air_friction = WATER_FRICTION
+	air_speed = WATER_SPEED
+	in_water = true
+
+
+func _on_water_detector_water_exited() -> void:
+	gravity = BASE_GRAVITY
+	air_accel = AIR_ACCEL
+	air_friction = AIR_FRICTION
+	air_speed = AIR_SPEED
+	in_water = false

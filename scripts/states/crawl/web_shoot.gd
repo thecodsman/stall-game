@@ -17,6 +17,5 @@ func physics_update(delta : float) -> void:
 		finished.emit("Idle")
 
 
-
 func _on_web_connected(_connection_position: Vector2) -> void:
 	finished.emit("OnWeb")

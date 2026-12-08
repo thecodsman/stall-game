@@ -7,6 +7,7 @@ var is_zipping : bool = false
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.jumps = 1
+	player.dashes = 1
 	player.anim.play("on_web")
 	await get_tree().physics_frame
 	player.anim.pause()
@@ -14,8 +15,10 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 
 func physics_update(delta : float) -> void:
 	if not player.on_web:
-		finished.emit("Air")
-	check_for_jump()
+		finished.emit("Air") ## needs to be first or else overrides other crud
+	if check_for_jump():
+		player.web_manager.retract()
+	check_for_dash()
 	var distance : Vector2 = (player.web_connection - player.global_position)
 	player.sprite.rotation = distance.angle() + (PI / 2)
 	if is_zipping:

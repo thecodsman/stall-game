@@ -7,8 +7,6 @@ extends CrawlCharacterState
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("jump")
-	if not player.is_on_floor():
-		player.web_manager.retract()
 
 
 func physics_update(delta : float) -> void:
@@ -29,7 +27,7 @@ func physics_update(delta : float) -> void:
 		player.Jump.ULTRA:
 			hop_velocity = player.ULTRA_HOP_VELOCITY
 			jump_velocity = player.ULTRA_JUMP_VELOCITY
-	if not is_jump_pressed && player.jumps > 0 && player.anim.current_animation == "jump":
+	if (not is_jump_pressed && player.jumps > 0 && player.anim.current_animation == "jump") and player.is_on_floor():
 		var vel : Vector2
 		vel.y = hop_velocity
 		if player.jump != player.Jump.NORMAL:
@@ -42,8 +40,12 @@ func physics_update(delta : float) -> void:
 	elif player.anim.current_animation == "" && player.jumps > 0:
 		var final_jump_vel : Vector2 = Vector2(0, jump_velocity)
 		final_jump_vel = final_jump_vel.rotated(max_jump_angle * player.input.direction.x)
-		player.velocity = final_jump_vel.rotated(player.side_direction.angle())
+		if player.is_on_floor():
+			player.velocity = final_jump_vel.rotated(player.side_direction.angle())
+		else:
+			player.velocity += final_jump_vel
 		player.anim.play("rise")
 		player.jump_sfx.play()
 		player.jumps -= 1
 		finished.emit("Air")
+	check_for_dash()

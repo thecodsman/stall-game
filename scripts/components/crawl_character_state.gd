@@ -23,3 +23,15 @@ func check_for_special() -> bool:
 	if not special: return special
 	if not player.on_web: finished.emit("WebShoot")
 	return special
+
+
+func check_for_dash() -> bool:
+	if player.input.is_button_just_pressed(JOY_BUTTON_RIGHT_SHOULDER, -1, true) && player.dashes > 0 && player.input.neutral == false:
+		player.dashes -= 1
+		finished.emit("Dash")
+		return true
+	elif player.input.is_button_just_pressed(JOY_BUTTON_RIGHT_SHOULDER, -1, true) && player.dashes > 0 && player.input.neutral == true && Globals.ball:
+		player.dashes -= 1
+		finished.emit("HomingDash")
+		return true
+	return false

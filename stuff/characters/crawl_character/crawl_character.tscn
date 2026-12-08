@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dhyo1t36a635h" path="res://stuff/characters/crawl_character/web_manager.tscn" id="14_5dvny"]
 [ext_resource type="Texture2D" uid="uid://dl2f1uo35p2ye" path="res://sprites/characters/crawl/MOVEMENT/JUMP.png" id="14_06xyy"]
 [ext_resource type="Texture2D" uid="uid://r1ld7l0tl5mv" path="res://sprites/characters/crawl/MOVEMENT/INITIAL_SPRINT.png" id="14_12e4p"]
+[ext_resource type="Script" uid="uid://cqnw0g7iu5v4d" path="res://scripts/states/crawl/dash.gd" id="14_f7sf0"]
 [ext_resource type="Script" uid="uid://bxooyi46k70s2" path="res://scripts/components/player_block.gd" id="14_w7f8a"]
 [ext_resource type="Texture2D" uid="uid://c263ig1q34bx6" path="res://sprites/characters/crawl/MOVEMENT/RUN.png" id="15_j8m3m"]
 [ext_resource type="Texture2D" uid="uid://d3ihahftvoqx5" path="res://sprites/characters/stall/block.png" id="15_pj5q1"]
@@ -29,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://dt7myhxeuqlkl" path="res://sprites/characters/crawl/MOVEMENT/ON_WEB.png" id="18_b5wwr"]
 [ext_resource type="Texture2D" uid="uid://c4yk4eeumxxr7" path="res://sprites/characters/crawl/MOVES/WEB-SHOOT.png" id="18_fgjyj"]
 [ext_resource type="Texture2D" uid="uid://b4btw18gd71s3" path="res://sprites/characters/crawl/MOVEMENT/WALK.png" id="20_624tl"]
+[ext_resource type="PackedScene" uid="uid://dxly1vyrpvnlg" path="res://stuff/water_detector.tscn" id="31_fd4or"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_txhq6"]
 radius = 2.0
@@ -116,7 +118,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_w7f8a"]
 resource_name = "jump"
-length = 0.1000033385489136
+length = 0.06667000347711147
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -148,7 +150,7 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667),
+"times": PackedFloat32Array(0, 0.033333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
@@ -499,7 +501,7 @@ _data = {
 &"web_shoot": SubResource("Animation_5dvny")
 }
 
-[sub_resource type="Gradient" id="Gradient_b5wwr"]
+[sub_resource type="Gradient" id="Gradient_fd4or"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -517,6 +519,58 @@ stream_0/stream = ExtResource("7_c4do5")
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ouihb"]
 radius = 3.9999976
 height = 22.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_f7sf0"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 0
+properties/1/path = NodePath(".:self_modulate")
+properties/1/spawn = true
+properties/1/replication_mode = 0
+properties/2/path = NodePath(".:player_index")
+properties/2/spawn = true
+properties/2/replication_mode = 0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fd4or"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Sprite2D:frame_coords")
+properties/1/spawn = true
+properties/1/replication_mode = 0
+properties/2/path = NodePath("Sprite2D:scale")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Sprite2D:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:velocity")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath(".:player_index")
+properties/5/spawn = false
+properties/5/replication_mode = 0
+properties/6/path = NodePath(".:id")
+properties/6/spawn = false
+properties/6/replication_mode = 0
+properties/7/path = NodePath("Input:buttons")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+properties/8/path = NodePath("Input:direction")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("AnimationPlayer:current_animation")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath("Sprite2D/kick_box/CollisionShape2D:disabled")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath("Sprite2D/stall_box/CollisionShape2D:disabled")
+properties/11/spawn = true
+properties/11/replication_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jvk4w"]
+radius = 2.0
 
 [node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("web_manager", "input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx")]
 collision_layer = 2
@@ -545,6 +599,17 @@ kick_box = NodePath("HitBox")
 jump_sfx = NodePath("jump_sfx")
 metadata/_custom_type_script = "uid://diphu85ebmxnh"
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318694661]
+texture = ExtResource("3_5h33a")
+offset = Vector2(0, -4)
+hframes = 8
+
+[node name="web-manager" parent="Sprite2D" unique_id=1648890550 instance=ExtResource("14_5dvny")]
+visible = false
+position = Vector2(0, -2)
+web_shoot_speed = 6.0
+pixels_per_point = 1.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086879783]
 shape = SubResource("CircleShape2D_txhq6")
 
@@ -560,7 +625,7 @@ metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Air" type="Node" parent="state-machine" unique_id=1092065502]
 script = ExtResource("4_ouihb")
-cancel_options = Array[StringName]([&"check_for_jump", &"check_for_special"])
+cancel_options = Array[StringName]([&"check_for_jump", &"check_for_special", &"check_for_dash"])
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Landing" type="Node" parent="state-machine" unique_id=2136541448]
@@ -603,6 +668,14 @@ script = ExtResource("13_kna5x")
 rebound_force = 100.0
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
+[node name="Dash" type="Node" parent="state-machine" unique_id=823755277]
+script = ExtResource("14_f7sf0")
+dash_time = 0.075
+end_air_drag = 4.0
+dash_end_time = 0.25
+cancel_options = Array[StringName]([&"check_for_special"])
+metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
+
 [node name="Input" type="Node" parent="." unique_id=742429617]
 script = ExtResource("3_tu4vx")
 KeyboardToController = Dictionary[int, int]({
@@ -613,22 +686,11 @@ KeyboardToController = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://d2bauq2q5x7ed"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318694661]
-texture = ExtResource("3_5h33a")
-offset = Vector2(0, -4)
-hframes = 8
-
-[node name="web-manager" parent="Sprite2D" unique_id=1648890550 instance=ExtResource("14_5dvny")]
-visible = false
-position = Vector2(0, -2)
-web_shoot_speed = 6.0
-pixels_per_point = 1.0
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=165662782]
 libraries/ = SubResource("AnimationLibrary_dwc3q")
 
 [node name="trail_fx" parent="." unique_id=130092239 node_paths=PackedStringArray("target") instance=ExtResource("5_dwc3q")]
-gradient = SubResource("Gradient_b5wwr")
+gradient = SubResource("Gradient_fd4or")
 target = NodePath("..")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1370936051]
@@ -682,6 +744,19 @@ vertical_alignment = 1
 script = ExtResource("17_g2iln")
 state_machine = NodePath("../state-machine")
 
+[node name="server_sync" type="MultiplayerSynchronizer" parent="." unique_id=549978020]
+replication_config = SubResource("SceneReplicationConfig_f7sf0")
+
+[node name="sync" type="MultiplayerSynchronizer" parent="." unique_id=424319304]
+replication_config = SubResource("SceneReplicationConfig_fd4or")
+
+[node name="water_detector" parent="." unique_id=1816843803 instance=ExtResource("31_fd4or")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="water_detector" unique_id=1271655829]
+shape = SubResource("CircleShape2D_jvk4w")
+
 [connection signal="connected" from="Sprite2D/web-manager" to="." method="_on_web_connected"]
 [connection signal="connected" from="Sprite2D/web-manager" to="state-machine/WebShoot" method="_on_web_connected"]
 [connection signal="disconnected" from="Sprite2D/web-manager" to="." method="_on_web_disconnected"]
+[connection signal="water_entered" from="water_detector" to="." method="_on_water_detector_water_entered"]
+[connection signal="water_exited" from="water_detector" to="." method="_on_water_detector_water_exited"]
