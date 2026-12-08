@@ -173,7 +173,7 @@ func start_next_round() -> void:
 	Globals.camera.screen_shake(10, 2, 2)
 	await get_tree().create_timer(0.5).timeout
 	UI.hide_element(UI.game_text)
-	UI.show_element(UI.bal_meter)
+	#UI.show_element(UI.bal_meter)
 	spawn_ball()
 	if not Globals.score_line: spawn_score_line()
 

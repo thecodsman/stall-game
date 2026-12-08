@@ -519,8 +519,11 @@ radius = 3.9999976
 height = 22.0
 
 [node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("web_manager", "input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx")]
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_ye3ig")
-web_manager = NodePath("web-manager")
+web_manager = NodePath("Sprite2D/web-manager")
+web_zip_speed = 500.0
 ACCEL = 12.0
 AIR_ACCEL = 0.4
 AIR_FRICTION = 0.01
@@ -610,16 +613,16 @@ KeyboardToController = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://d2bauq2q5x7ed"
 
-[node name="web-manager" parent="." unique_id=1648890550 instance=ExtResource("14_5dvny")]
-visible = false
-position = Vector2(0, -2)
-web_shoot_speed = 4.0
-pixels_per_point = 1.0
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318694661]
 texture = ExtResource("3_5h33a")
 offset = Vector2(0, -4)
 hframes = 8
+
+[node name="web-manager" parent="Sprite2D" unique_id=1648890550 instance=ExtResource("14_5dvny")]
+visible = false
+position = Vector2(0, -2)
+web_shoot_speed = 6.0
+pixels_per_point = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=165662782]
 libraries/ = SubResource("AnimationLibrary_dwc3q")
@@ -679,5 +682,6 @@ vertical_alignment = 1
 script = ExtResource("17_g2iln")
 state_machine = NodePath("../state-machine")
 
-[connection signal="connected" from="web-manager" to="." method="_on_web_connected"]
-[connection signal="disconnected" from="web-manager" to="." method="_on_web_disconnected"]
+[connection signal="connected" from="Sprite2D/web-manager" to="." method="_on_web_connected"]
+[connection signal="connected" from="Sprite2D/web-manager" to="state-machine/WebShoot" method="_on_web_connected"]
+[connection signal="disconnected" from="Sprite2D/web-manager" to="." method="_on_web_disconnected"]

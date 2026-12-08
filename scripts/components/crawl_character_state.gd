@@ -19,6 +19,7 @@ func check_for_block() -> bool:
 
 
 func check_for_special() -> bool:
-	var special : bool = player.input.is_joy_button_pressed(JOY_BUTTON_B)
-	if special: finished.emit("WebShoot")
+	var special : bool = player.input.is_button_just_pressed(JOY_BUTTON_B)
+	if not special: return special
+	if not player.on_web: finished.emit("WebShoot")
 	return special

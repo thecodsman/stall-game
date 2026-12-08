@@ -15,7 +15,7 @@ var direction : Vector2 # lstick, dont feel like renaming it
 var rstick : Vector2
 var prev_direction : Vector2
 var smash_timer : Timer = Timer.new()
-var button_state : Dictionary[String,int] = {
+const empty_button_state : Dictionary[String,int] = {
 	"held":0,
 	"frame_pressed":-1,
 	"frame_released":-1,
@@ -89,7 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 @rpc("authority", "call_local", "unreliable_ordered")
 func set_action_state(button : int) -> void:
 	if not buttons.get(button):
-		buttons[button] = button_state.duplicate()
+		buttons[button] = empty_button_state.duplicate()
 	var prev_button_state : Dictionary = buttons[button]
 	var currently_held : bool = false
 	if not is_keyboard:
@@ -114,7 +114,7 @@ func is_button_just_pressed(button : JoyButton, buffer_override : int = -1, test
 		var button_pressed : bool = (buttons[button].frame_pressed + buffer >= Engine.get_physics_frames())
 		if button_pressed && not test_only: buttons[button].frame_pressed -= buffer ## stop the same input being buffered for multiple actions
 		return button_pressed
-	return (buttons[button].held && buttons[button].frame_pressed == Engine.get_physics_frames())
+	return (buttons[button].held == 1 and buttons[button].frame_pressed + 1 == Engine.get_physics_frames())
 
 
 func just_smashed() -> bool:

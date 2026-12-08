@@ -3,8 +3,10 @@ extends Player
 
 @export var web_manager : WebManager
 @export var web_lengthen_speed : float = 45
+@export var web_zip_speed : float = 200
 var side_direction : Vector2
 var on_web : bool = false
+var is_zipping : bool
 var web_connection : Vector2
 var web_length : float
 
@@ -38,8 +40,15 @@ func stick_to_walls() -> void:
 		up_direction = Vector2.UP
 
 
+func check_for_web_zip() -> void:
+	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
+		is_zipping = true
+		if is_on_floor():
+			velocity += Vector2(web_zip_speed * 0.25, 0).rotated((web_connection - global_position).angle())
 
-func _physics_process(_delta: float) -> void:
+
+func _physics_process(delta: float) -> void:
+	check_for_web_zip()
 	if in_water && abs(angle_difference(input.direction.angle(), PI/2)) < PI/4:
 		gravity = WATER_GRAVITY * 6
 	elif in_water && abs(angle_difference(input.direction.angle(), PI/2)) > PI/4:
@@ -55,15 +64,22 @@ func _physics_process(_delta: float) -> void:
 		velocity /= time_scale
 	else:
 		velocity = prev_velocity
+	if is_zipping:
+		web_length = maxf(0, web_length - (web_zip_speed * delta))
+		if is_on_floor():
+			web_manager.retract()
+			is_zipping = false
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
 
 func _on_web_connected(connection_position: Vector2) -> void:
 	on_web = true
+	is_zipping = false
 	web_connection = connection_position
 	web_length = (connection_position - global_position).length()
 
 
 func _on_web_disconnected() -> void:
 	on_web = false
+	is_zipping = false

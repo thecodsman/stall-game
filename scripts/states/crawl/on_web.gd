@@ -2,6 +2,7 @@ extends CrawlCharacterState
 
 @export var rebound_force : float = 25
 @export var distance_force_mult : float = 0.05
+var is_zipping : bool = false
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
@@ -14,11 +15,13 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 func physics_update(delta : float) -> void:
 	if not player.on_web:
 		finished.emit("Air")
-	check_for_special()
 	check_for_jump()
 	var distance : Vector2 = (player.web_connection - player.global_position)
 	player.sprite.rotation = distance.angle() + (PI / 2)
-	if player.input.direction.x: player.move(delta, player.air_accel, player.air_speed, false)
+	if is_zipping:
+		player.web_length = maxf(0, player.web_length - (player.web_zip_speed * delta))
+	if player.input.direction.x:
+		player.move(delta, player.air_accel, player.air_speed, false)
 	if player.input.direction.y:
 		player.web_length += player.web_lengthen_speed * delta * player.input.direction.y
 		if not player.anim.is_playing():
@@ -36,3 +39,4 @@ func physics_update(delta : float) -> void:
 	if player.is_on_floor() && player.velocity.length() >= 0:
 		player.spawn_smoke.rpc(Vector2(0,4))
 		finished.emit("Landing")
+

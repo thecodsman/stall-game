@@ -3,7 +3,7 @@ extends CrawlCharacterState
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("web_shoot")
-	player.web_manager.rotation = player.input.direction.angle()
+	player.web_manager.global_rotation = player.input.direction.angle()
 	player.web_manager.shoot_web()
 
 
@@ -15,3 +15,8 @@ func physics_update(delta : float) -> void:
 		player.apply_gravity(delta)
 	if player.anim.current_animation == "":
 		finished.emit("Idle")
+
+
+
+func _on_web_connected(_connection_position: Vector2) -> void:
+	finished.emit("OnWeb")
