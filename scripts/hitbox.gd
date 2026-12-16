@@ -13,7 +13,9 @@ signal hit(hurt : HurtBox)
 @export var damage : float = 0.05
 @export var ownership_damage : float = 0.25
 @export var no_direction : bool = false
-@export var knockback : Vector2
+@export var knockback : Vector2 :
+	get():
+		return (knockback * global_scale).rotated(global_rotation)
 @export var hit_stun : int = 4 ## in frames
 @export_group("hit fx")
 @export var use_hit_fx : bool = true

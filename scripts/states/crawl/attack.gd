@@ -117,3 +117,7 @@ func exit() -> void:
 	player.sprite.rotation = 0
 	player.sprite.offset = Vector2(0, -4)
 	player.kick_collider.set_deferred("disabled", true)
+
+
+func bair_velocity_impulse(impulse : Vector2) -> void:
+	player.velocity += impulse * player.sprite.scale
