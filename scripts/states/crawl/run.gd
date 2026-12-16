@@ -27,7 +27,7 @@ func physics_update(delta : float) -> void:
 	player.apply_gravity(delta)
 	check_for_jump()
 	player.check_for_drop_through()
-	# check_for_attack()
+	check_for_attack()
 	# check_for_special()
 	# check_for_crouch()
 	check_for_block()

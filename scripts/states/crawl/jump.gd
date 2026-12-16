@@ -1,12 +1,17 @@
 extends CrawlCharacterState
 
+var was_on_web : bool = false
 
 @export var max_jump_angle : float = 45 :
 	get(): return deg_to_rad(max_jump_angle)
 
 
-func enter(_previous_state : String, _data : Dictionary = {}) -> void:
+func enter(previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("jump")
+	if previous_state == "OnWeb":
+		was_on_web = true
+	else:
+		was_on_web = false
 
 
 func physics_update(delta : float) -> void:
@@ -40,7 +45,7 @@ func physics_update(delta : float) -> void:
 	elif player.anim.current_animation == "" && player.jumps > 0:
 		var final_jump_vel : Vector2 = Vector2(0, jump_velocity)
 		final_jump_vel = final_jump_vel.rotated(max_jump_angle * player.input.direction.x)
-		if player.is_on_floor():
+		if not was_on_web:
 			player.velocity = final_jump_vel.rotated(player.side_direction.angle())
 		else:
 			player.velocity += final_jump_vel

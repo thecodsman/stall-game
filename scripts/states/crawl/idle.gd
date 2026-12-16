@@ -3,6 +3,7 @@ extends CrawlCharacterState
 var direction : float
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
+	player.anim.play("RESET")
 	player.anim.play("idle")
 	player.jump = player.Jump.NORMAL
 	if not player.is_on_floor(): finished.emit("Air")
@@ -29,8 +30,3 @@ func physics_update(delta : float) -> void:
 		player.jumps = player.MAX_JUMPS
 		player.fast_falling = false
 	check_for_cancel_options()
-	# check_for_attack()
-	# check_for_jump()
-	# check_for_crouch()
-	# check_for_special()
-	# check_for_block()

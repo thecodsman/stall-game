@@ -129,4 +129,5 @@ func _draw() -> void:
 				if i == 0:
 					pos = Vector2.ZERO
 				points.append(pos)
+	if not points: return
 	draw_polyline(points, Color.WHITE, -1.0, false)

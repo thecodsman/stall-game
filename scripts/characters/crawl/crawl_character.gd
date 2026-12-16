@@ -4,6 +4,19 @@ extends Player
 @export var web_manager : WebManager
 @export var web_lengthen_speed : float = 45
 @export var web_zip_speed : float = 200
+enum Attack {
+	NAIR,
+	BAIR,
+	UPAIR,
+	FAIR,
+	DAIR,
+	UP,
+	NEUTRAL,
+	SIDE,
+	DOWN,
+	DASH
+	}
+var attack : Attack
 var side_direction : Vector2
 var on_web : bool = false
 var is_zipping : bool
@@ -58,7 +71,18 @@ func _physics_process(delta: float) -> void:
 	velocity *= time_scale
 	move_and_slide()
 	stick_to_walls()
-	sprite.rotation = side_direction.angle()
+	if is_on_floor():
+		sprite.rotation = side_direction.angle()
+	elif on_web:
+		var rebound_force : float = 100
+		var distance_force_mult : float = 0.05
+		var distance : Vector2 = (web_connection - global_position)
+		var web_length_delta : float = distance.length() - web_length
+		if web_length_delta > 0:
+			var force : Vector2 = -velocity.project(distance)
+			force += (Vector2(rebound_force, 0).rotated(distance.angle()) * web_length_delta * distance_force_mult)
+			if force.angle() == distance.angle():
+				velocity += force
 	side_direction = up_direction.rotated(PI/2)
 	if time_scale:
 		velocity /= time_scale
