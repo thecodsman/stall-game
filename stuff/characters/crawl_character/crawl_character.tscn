@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://xyom3dwxasgb" path="res://scripts/characters/crawl/crawl_character.gd" id="1_ye3ig"]
 [ext_resource type="Script" uid="uid://dqea64wcx8g37" path="res://scripts/components/player_state_machine.gd" id="2_tjy8u"]
 [ext_resource type="Texture2D" uid="uid://dd7gb88u1r2fm" path="res://sprites/characters/crawl/MOVEMENT/IDLE.png" id="3_5h33a"]
+[ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/shakey_sprite.gd" id="3_kp4dk"]
 [ext_resource type="Script" uid="uid://uxcf8fewp60k" path="res://scripts/states/crawl/idle.gd" id="3_nif8q"]
 [ext_resource type="Script" uid="uid://d2bauq2q5x7ed" path="res://scripts/player_input.gd" id="3_tu4vx"]
+[ext_resource type="Script" uid="uid://b4yq6amnog6xr" path="res://scripts/components/hurtbox.gd" id="4_c3ai6"]
 [ext_resource type="Script" uid="uid://co71mbqymaplb" path="res://scripts/states/crawl/air.gd" id="4_ouihb"]
 [ext_resource type="PackedScene" uid="uid://ddfslqlgeoypg" path="res://particles/trail_fx.tscn" id="5_dwc3q"]
 [ext_resource type="Script" uid="uid://bve1hyvxrwgam" path="res://scripts/states/crawl/landing.gd" id="5_jjq3h"]
@@ -33,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://c4yk4eeumxxr7" path="res://sprites/characters/crawl/MOVES/WEB-SHOOT.png" id="18_fgjyj"]
 [ext_resource type="Texture2D" uid="uid://b4btw18gd71s3" path="res://sprites/characters/crawl/MOVEMENT/WALK.png" id="20_624tl"]
 [ext_resource type="Texture2D" uid="uid://b3cqjqmbef41i" path="res://sprites/characters/crawl/MOVES/NTILT.png" id="21_e3t0y"]
+[ext_resource type="Script" uid="uid://dk76sabu5827u" path="res://scripts/states/generic/hit_stun.gd" id="22_jqi18"]
 [ext_resource type="Texture2D" uid="uid://f0gfi28wc34a" path="res://sprites/characters/crawl/MOVES/FTILT.png" id="24_tu16s"]
 [ext_resource type="Texture2D" uid="uid://cd2rqt1s3gfcr" path="res://sprites/characters/crawl/MOVES/DAIR.png" id="26_c5qbj"]
 [ext_resource type="Texture2D" uid="uid://clghwbhn67dh8" path="res://sprites/characters/crawl/MOVES/BAIR.png" id="26_gwv0n"]
@@ -42,7 +45,12 @@
 [ext_resource type="Texture2D" uid="uid://bnwiyxs2jbup6" path="res://sprites/characters/crawl/MOVES/UPTILT.png" id="30_w73nd"]
 [ext_resource type="Texture2D" uid="uid://b6b3jr11k2vs7" path="res://sprites/characters/crawl/MOVES/UPAIR.png" id="31_74ppx"]
 [ext_resource type="PackedScene" uid="uid://dxly1vyrpvnlg" path="res://stuff/water_detector.tscn" id="31_fd4or"]
+[ext_resource type="Texture2D" uid="uid://dgfcw5hgcoiwx" path="res://sprites/characters/crawl/MOVES/DASH_ATTACK.png" id="33_lsjhw"]
 [ext_resource type="PackedScene" uid="uid://cg4flosl1w4qt" path="res://stuff/hit_fx.tscn" id="37_2c2d8"]
+[ext_resource type="AudioStream" uid="uid://dckhqsnsynhwp" path="res://sounds/kick.wav" id="39_6k8g3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3wpuf"]
+radius = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rhff8"]
 radius = 6.0
@@ -183,6 +191,18 @@ tracks/10/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [5]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Sprite2D:base_offset")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4)]
 }
 
 [sub_resource type="Animation" id="Animation_fd4or"]
@@ -752,7 +772,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0.46666667),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [Vector2(-60, -15)],
+"args": [Vector2(-80, -30)],
 "method": &"bair_velocity_impulse"
 }]
 }
@@ -959,6 +979,107 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_0bteg"]
+resource_name = "dash_attack"
+length = 0.40000668752864
+step = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("33_lsjhw")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/HitBox:active")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D/HitBox:ownership_damage")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.05]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D/HitBox:knockback")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(30, -25)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D/HitBox:hit_stun")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite2D/HitBox:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1)]
 }
 
 [sub_resource type="Animation" id="Animation_hi7c5"]
@@ -1436,6 +1557,18 @@ tracks/10/keys = {
 "update": 1,
 "values": [2]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Sprite2D:base_offset")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_tl8hf"]
 resource_name = "neutral_tilt"
@@ -1785,7 +1918,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(5, -75)]
+"values": [Vector2(5, -45)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -1817,6 +1950,7 @@ _data = {
 &"bair": SubResource("Animation_kp4dk"),
 &"dair": SubResource("Animation_6k8g3"),
 &"dair_land": SubResource("Animation_jqi18"),
+&"dash_attack": SubResource("Animation_0bteg"),
 &"dtilt": SubResource("Animation_hi7c5"),
 &"fair": SubResource("Animation_gwv0n"),
 &"ftilt": SubResource("Animation_e3t0y"),
@@ -1826,7 +1960,7 @@ _data = {
 &"uptilt": SubResource("Animation_c5qbj")
 }
 
-[sub_resource type="Gradient" id="Gradient_2c2d8"]
+[sub_resource type="Gradient" id="Gradient_c3ai6"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -1834,9 +1968,17 @@ colors = PackedColorArray(1, 1, 1, 1)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tjy8u"]
 playback_mode = 1
-random_pitch = 1.1
+random_pitch = 1.2241242
+random_volume_offset_db = 0.9
 streams_count = 1
 stream_0/stream = ExtResource("7_c4do5")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kp4dk"]
+playback_mode = 1
+random_pitch = 1.2
+random_volume_offset_db = 0.7
+streams_count = 1
+stream_0/stream = ExtResource("39_6k8g3")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ouihb"]
 radius = 3.9999976
@@ -1902,6 +2044,7 @@ web_manager = NodePath("Sprite2D/web-manager")
 web_zip_speed = 250.0
 web_rebound_force = 40.0
 web_zip_force = 40.0
+DASH_SPEED = 125.0
 ACCEL = 12.0
 AIR_ACCEL = 0.4
 AIR_FRICTION = 0.01
@@ -1927,6 +2070,17 @@ metadata/_custom_type_script = "uid://diphu85ebmxnh"
 texture = ExtResource("3_5h33a")
 offset = Vector2(0, -4)
 hframes = 8
+script = ExtResource("3_kp4dk")
+base_offset = Vector2(0, -4)
+
+[node name="HurtBox" type="Area2D" parent="Sprite2D" unique_id=1656007400]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_c3ai6")
+metadata/_custom_type_script = "uid://b4yq6amnog6xr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/HurtBox" unique_id=1087106009]
+shape = SubResource("CircleShape2D_3wpuf")
 
 [node name="HitBox" type="Area2D" parent="Sprite2D" unique_id=1370936051 node_paths=PackedStringArray("input", "player")]
 collision_layer = 0
@@ -2009,9 +2163,9 @@ metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
 [node name="Dash" type="Node" parent="state-machine" unique_id=823755277]
 script = ExtResource("14_f7sf0")
-dash_time = 0.075
-end_air_drag = 4.0
-dash_end_time = 0.25
+dash_time = 0.005
+end_air_drag = 0.0
+dash_end_time = 0.0
 cancel_options = Array[StringName]([&"check_for_special", &"check_for_attack"])
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 
@@ -2023,6 +2177,10 @@ metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
 script = ExtResource("18_a0l63")
 dtilt_speed = 60.0
 metadata/_custom_type_script = "uid://1u3j6mqn6c2b"
+
+[node name="HitStun" type="Node" parent="state-machine" unique_id=709349163]
+script = ExtResource("22_jqi18")
+metadata/_custom_type_script = "uid://b6pgpwsqmjlmr"
 
 [node name="Input" type="Node" parent="." unique_id=742429617]
 script = ExtResource("3_tu4vx")
@@ -2039,12 +2197,17 @@ libraries/ = SubResource("AnimationLibrary_dwc3q")
 libraries/attacks = SubResource("AnimationLibrary_hi7c5")
 
 [node name="trail_fx" parent="." unique_id=130092239 node_paths=PackedStringArray("target") instance=ExtResource("5_dwc3q")]
-gradient = SubResource("Gradient_2c2d8")
+gradient = SubResource("Gradient_c3ai6")
 target = NodePath("..")
 
 [node name="jump_sfx" type="AudioStreamPlayer" parent="." unique_id=506811404]
 stream = SubResource("AudioStreamRandomizer_tjy8u")
+volume_db = -4.525
 bus = &"SFX"
+
+[node name="kick_sfx" type="AudioStreamPlayer" parent="." unique_id=519191583]
+stream = SubResource("AudioStreamRandomizer_kp4dk")
+volume_db = -2.272
 
 [node name="block" type="Node2D" parent="." unique_id=1711011650 node_paths=PackedStringArray("player", "collider")]
 visible = false
@@ -2071,6 +2234,7 @@ one_way_collision_margin = 2.0
 one_way_collision_direction = Vector2(-1, 0)
 
 [node name="Label" type="Label" parent="." unique_id=960306836 node_paths=PackedStringArray("state_machine")]
+visible = false
 offset_left = -39.0
 offset_top = -15.0
 offset_right = 39.0
@@ -2094,8 +2258,11 @@ replication_config = SubResource("SceneReplicationConfig_fd4or")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="water_detector" unique_id=1271655829]
 shape = SubResource("CircleShape2D_jvk4w")
 
+[connection signal="hurt" from="Sprite2D/HurtBox" to="." method="_on_hurtbox_hurt"]
 [connection signal="connected" from="Sprite2D/web-manager" to="." method="_on_web_connected"]
 [connection signal="connected" from="Sprite2D/web-manager" to="state-machine/WebShoot" method="_on_web_connected"]
 [connection signal="disconnected" from="Sprite2D/web-manager" to="." method="_on_web_disconnected"]
+[connection signal="visibility_changed" from="block" to="block" method="_on_visibility_changed"]
+[connection signal="body_entered" from="block/block_sprite/Area2D" to="block" method="_on_body_entered"]
 [connection signal="water_entered" from="water_detector" to="." method="_on_water_detector_water_entered"]
 [connection signal="water_exited" from="water_detector" to="." method="_on_water_detector_water_exited"]

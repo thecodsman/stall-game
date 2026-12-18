@@ -9,10 +9,13 @@ var power : float
 func enter(previous_state : String, _data : Dictionary = {}) -> void:
 	var input_dir : float = (player.input.direction * Vector2(player.sprite.scale.x, 1)).angle()
 	player.kick_box.can_cancel = false
+	player.kick_box.rotation = 0
 	prev_state = previous_state
 	player.kick_box.ownership_damage = 0.25
 	if prev_state == "Run" || prev_state == "InitialSprint" || prev_state == "SuperRun":
 		player.attack = player.Attack.DASH
+		player.anim.play("attacks/dash_attack")
+
 	elif player.is_on_floor():
 		if player.input.direction.length() <= player.input.NeutralZone:
 			player.attack = player.Attack.NEUTRAL
@@ -69,8 +72,8 @@ func physics_update(delta : float) -> void:
 		player.Attack.DOWN:
 			check_for_jump()
 			#player.velocity.x = lerpf(player.velocity.x, 0, 2*delta)
-			if player.in_water: player.velocity.x = lerpf(player.velocity.x, 0, 5*delta)
-			if abs(player.velocity.x) < 20: finished.emit("Idle")
+			#if player.in_water: player.velocity.x = lerpf(player.velocity.x, 0, 5*delta)
+			if player.velocity.length() < 20: finished.emit("Idle")
 			if not player.is_on_floor(): finished.emit("Air")
 		player.Attack.SIDE:
 			check_for_jump()
@@ -91,6 +94,7 @@ func physics_update(delta : float) -> void:
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
 			player.sprite.rotation += PI * delta * 4
+			player.kick_box.rotation = -player.sprite.rotation
 			if player.is_on_floor(): finished.emit("Landing")
 		player.Attack.DAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
@@ -113,12 +117,14 @@ func physics_update(delta : float) -> void:
 	if player.kick_box.can_cancel:
 		check_for_dash()
 		check_for_jump()
+		check_for_special()
 
 
 func exit() -> void:
 	player.sprite.scale.y = 1
 	player.sprite.rotation = 0
-	player.sprite.offset = Vector2(0, -4)
+	player.sprite.base_offset = Vector2(0, -4)
+	player.kick_box.rotation = 0
 	player.kick_collider.set_deferred("disabled", true)
 
 

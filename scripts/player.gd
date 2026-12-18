@@ -43,6 +43,7 @@ class_name Player extends CharacterBody2D
 @export var kick_collider : CollisionShape2D   
 @export var kick_box      : HitBox            
 @export var jump_sfx      : AudioStreamPlayer  
+@export var state_machine : PlayerStateMachine
 @onready var gravity : float = BASE_GRAVITY
 @onready var air_accel : float = AIR_ACCEL
 @onready var air_friction : float = AIR_FRICTION
@@ -84,6 +85,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	sprite.self_modulate = self_modulate
 	input.device_index = controller_index
+	kick_box.hit.connect(_on_hit)
 
 
 @rpc("authority", "call_local", "unreliable")
@@ -145,3 +147,47 @@ func check_for_fastfall() -> bool:
 		spawn_spark.rpc(Vector2(4,-4))
 		return true
 	return false
+
+
+func _on_hit(hurt : HurtBox) -> void:
+	var obj : Node2D = hurt.owner
+	# kick_sfx.pitch_scale = randf_range(0.8, 1.2)
+	# kick_sfx.play()
+	dashes = max(1,dashes)
+	jumps = max(1,jumps)
+	if obj is Ball:
+		handle_ball_hit(obj)
+	elif obj is Player:
+		handle_player_hit(obj)
+
+
+func handle_ball_hit(_ball : Ball) -> void:
+	const freeze_frame_duration_mult : float = 0.005
+	time_scale = 0
+	_ball.time_scale = 0
+	var combo_mult : float = ((_ball.combo * _ball.COMBO_SPEED_MULT) ** 2) + 1
+	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length() * combo_mult
+	sprite.shake(1, duration, 1)
+	_ball.sprite.shake(2, duration, 2)
+	await get_tree().create_timer(duration).timeout
+	time_scale = 1
+	if not _ball: return
+	_ball.time_scale = 1
+
+
+func handle_player_hit(_player : Player) -> void:
+	const freeze_frame_duration_mult : float = 0.001
+	time_scale = 0
+	_player.time_scale = 0
+	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length()
+	sprite.shake(1, duration, 1)
+	_player.sprite.shake(2, duration, 2)
+	await get_tree().create_timer(duration).timeout
+	time_scale = 1
+	if not _player: return
+	_player.time_scale = 1
+
+
+func _on_hurtbox_hurt(hit_stun: int, knockback: Vector2) -> void:
+	velocity += knockback
+	state_machine.state.finished.emit("HitStun", {"hit_stun_time" : hit_stun})

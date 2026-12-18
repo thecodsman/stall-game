@@ -10,7 +10,6 @@ var ball : Ball
 var hackeys_out : int = 0
 @onready var ball_holder : Node2D = $Sprite2D/ball_holder
 @onready var stall_box : Area2D = $Sprite2D/stall_box
-@onready var state_machine : StateMachineComponent = $StateMachine
 @onready var kick_sfx : AudioStreamPlayer = $kick_sfx
 
 enum Attack {
@@ -28,9 +27,9 @@ enum Attack {
 var attack : Attack
 
 
-func _ready() -> void:
-	super()
-	kick_box.hit.connect(_on_hit)
+# func _ready() -> void:
+# 	super()
+	#kick_box.hit.connect(_on_hit)
 	#process_state = (get_multiplayer_authority() == multiplayer.get_unique_id())
 
 
@@ -95,42 +94,43 @@ func apply_ball_ownership(ball_path : NodePath) -> void:
 
 
 func _on_hit(hurt : HurtBox) -> void:
-	var obj : Node2D = hurt.owner
+	super(hurt)
 	kick_sfx.pitch_scale = randf_range(0.8, 1.2)
 	kick_sfx.play()
-	dashes = max(1,dashes)
-	jumps = max(1,jumps)
-	if obj is Ball:
-		handle_ball_hit(obj)
-	elif obj is Player:
-		handle_player_hit(obj)
+	#var obj : Node2D = hurt.owner
+	# dashes = max(1,dashes)
+	# jumps = max(1,jumps)
+	# if obj is Ball:
+	# 	handle_ball_hit(obj)
+	# elif obj is Player:
+		# handle_player_hit(obj)
 
 
-func handle_ball_hit(_ball : Ball) -> void:
-	const freeze_frame_duration_mult : float = 0.005
-	time_scale = 0
-	_ball.time_scale = 0
-	var combo_mult : float = ((_ball.combo * _ball.COMBO_SPEED_MULT) ** 2) + 1
-	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length() * combo_mult
-	sprite.shake(1, duration, 1)
-	_ball.sprite.shake(2, duration, 2)
-	await get_tree().create_timer(duration).timeout
-	time_scale = 1
-	if not _ball: return
-	_ball.time_scale = 1
-
-
-func handle_player_hit(_player : Player) -> void:
-	const freeze_frame_duration_mult : float = 0.001
-	time_scale = 0
-	_player.time_scale = 0
-	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length()
-	sprite.shake(1, duration, 1)
-	_player.sprite.shake(2, duration, 2)
-	await get_tree().create_timer(duration).timeout
-	time_scale = 1
-	if not _player: return
-	_player.time_scale = 1
+# func handle_ball_hit(_ball : Ball) -> void:
+# 	const freeze_frame_duration_mult : float = 0.005
+# 	time_scale = 0
+# 	_ball.time_scale = 0
+# 	var combo_mult : float = ((_ball.combo * _ball.COMBO_SPEED_MULT) ** 2) + 1
+# 	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length() * combo_mult
+# 	sprite.shake(1, duration, 1)
+# 	_ball.sprite.shake(2, duration, 2)
+# 	await get_tree().create_timer(duration).timeout
+# 	time_scale = 1
+# 	if not _ball: return
+# 	_ball.time_scale = 1
+#
+#
+# func handle_player_hit(_player : Player) -> void:
+# 	const freeze_frame_duration_mult : float = 0.001
+# 	time_scale = 0
+# 	_player.time_scale = 0
+# 	var duration : float = freeze_frame_duration_mult * kick_box.knockback.length()
+# 	sprite.shake(1, duration, 1)
+# 	_player.sprite.shake(2, duration, 2)
+# 	await get_tree().create_timer(duration).timeout
+# 	time_scale = 1
+# 	if not _player: return
+# 	_player.time_scale = 1
 
 
 @rpc("authority", "call_local", "reliable")
@@ -164,6 +164,3 @@ func _on_water_detector_water_exited() -> void:
 	in_water = false
 
 
-func _on_hurtbox_hurt(hit_stun: int, knockback: Vector2) -> void:
-	velocity += knockback
-	state_machine.state.finished.emit("HitStun", {"hit_stun_time" : hit_stun})

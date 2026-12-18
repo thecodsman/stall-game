@@ -31,7 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://cqojl1g04vwsm" path="res://stuff/characters/stall/hackey_sack.tscn" id="29_aj7hm"]
 [ext_resource type="PackedScene" uid="uid://ddfslqlgeoypg" path="res://particles/trail_fx.tscn" id="30_jn1rp"]
 [ext_resource type="Texture2D" uid="uid://bl55lrfkw1gl4" path="res://sprites/characters/stall/MOVEMENT/STALL-IDLE.png" id="31_qxfp6"]
-[ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/sprite.gd" id="32_pcswg"]
+[ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/shakey_sprite.gd" id="32_pcswg"]
 [ext_resource type="Script" uid="uid://wex10hck3ngd" path="res://scripts/hitbox.gd" id="33_1qejm"]
 [ext_resource type="PackedScene" uid="uid://cg4flosl1w4qt" path="res://stuff/hit_fx.tscn" id="34_0mkpb"]
 [ext_resource type="Script" uid="uid://b4yq6amnog6xr" path="res://scripts/components/hurtbox.gd" id="35_owy2j"]
@@ -68,12 +68,6 @@
 [ext_resource type="AudioStream" uid="uid://b6cx0yte18dbu" path="res://sounds/walk.wav" id="66_gi1vw"]
 [ext_resource type="PackedScene" uid="uid://dxly1vyrpvnlg" path="res://stuff/water_detector.tscn" id="67_tcmq2"]
 [ext_resource type="Script" uid="uid://doieb8d6r2k3q" path="res://stuff/characters/stall/hackey_catcher.gd" id="68_f6awb"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnfj0"]
-playback_mode = 1
-random_pitch = 1.2
-streams_count = 1
-stream_0/stream = ExtResource("4_n53ot")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7defb"]
 radius = 3.0
@@ -2103,6 +2097,12 @@ _data = {
 &"walk": SubResource("Animation_j1eso")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnfj0"]
+playback_mode = 1
+random_pitch = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("4_n53ot")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_28f3j"]
 playback_mode = 1
 random_pitch = 1.1
@@ -2184,6 +2184,7 @@ script = ExtResource("1_lo2ye")
 WALK_SPEED = 50.0
 RUN_SPEED = 80.0
 SUPER_RUN_SPEED = 130.0
+DASH_SPEED = 150.0
 ACCEL = 12.0
 AIR_ACCEL = 2.0
 AIR_FRICTION = 0.1
@@ -2221,9 +2222,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_a7n8m")
 state_machine = NodePath("../StateMachine")
-
-[node name="kick_sfx" type="AudioStreamPlayer" parent="." unique_id=75147931]
-stream = SubResource("AudioStreamRandomizer_tnfj0")
 
 [node name="Input" type="Node" parent="." unique_id=1796739218]
 script = ExtResource("5_ot2tw")
@@ -2280,9 +2278,9 @@ metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="Dash" type="Node" parent="StateMachine" unique_id=1847826418]
 script = ExtResource("14_y11q2")
-dash_time = 0.075
-end_air_drag = 4.0
-dash_end_time = 0.25
+dash_time = 0.005
+end_air_drag = 0.0
+dash_end_time = 0.0
 metadata/_custom_type_script = "uid://cfeckji55nvtw"
 
 [node name="HomingDash" type="Node" parent="StateMachine" unique_id=449758628]
@@ -2419,6 +2417,9 @@ one_way_collision_direction = Vector2(-1, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=749086189]
 libraries/ = SubResource("AnimationLibrary_xc1ee")
+
+[node name="kick_sfx" type="AudioStreamPlayer" parent="." unique_id=75147931]
+stream = SubResource("AudioStreamRandomizer_tnfj0")
 
 [node name="dash_sfx" type="AudioStreamPlayer" parent="." unique_id=2130945778]
 stream = SubResource("AudioStreamRandomizer_28f3j")

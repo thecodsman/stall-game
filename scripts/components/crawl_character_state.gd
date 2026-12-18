@@ -29,6 +29,9 @@ func check_for_special() -> bool:
 	var special : bool = player.input.is_button_just_pressed(JOY_BUTTON_B)
 	if not special: return special
 	if not player.on_web: finished.emit("WebShoot")
+	elif player.input.neutral:
+		player.web_manager.retract()
+		return false
 	return special
 
 

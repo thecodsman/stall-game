@@ -7,6 +7,7 @@ extends Player
 @export var web_rebound_force : float = 50
 @export var web_zip_force : float = 100
 @export var web_distance_force_mult : float = 0.05
+@onready var kick_sfx : AudioStreamPlayer = $kick_sfx
 enum Attack {
 	NAIR,
 	BAIR,
@@ -60,8 +61,7 @@ func stick_to_walls() -> void:
 func check_for_web_zip() -> void:
 	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
 		is_zipping = true
-		if is_on_floor():
-			velocity += Vector2(web_zip_speed * 0.25, 0).rotated((web_connection - global_position).angle())
+		velocity = Vector2(web_zip_speed, 0).rotated((web_connection - global_position).angle())
 
 
 func _physics_process(delta: float) -> void:

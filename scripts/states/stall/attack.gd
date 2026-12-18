@@ -104,8 +104,8 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 
 
 func physics_update(delta : float) -> void:
-	var relative_direction : Vector2 = Vector2(direction.x * player.sprite.scale.x, direction.y)
-	player.kick_box.knockback = (relative_direction * power) + (power * di_power * player.input.direction)
+	#var relative_direction : Vector2 = Vector2(direction.x * player.sprite.scale.x, direction.y)
+	player.kick_box.knockback = (direction * power) + (power * di_power * player.input.direction)
 	match player.attack:
 		player.Attack.UP:
 			check_for_jump()

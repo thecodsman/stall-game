@@ -1,8 +1,9 @@
 extends CrawlCharacterState
 
 
-func enter(_previous_state : String, _data : Dictionary = {}) -> void:
-	player.sprite.rotation = 0
+func enter(previous_state : String, _data : Dictionary = {}) -> void:
+	if previous_state != "Dash":
+		player.sprite.rotation = 0
 	if player.on_web == true:
 		finished.emit("OnWeb")
 		return

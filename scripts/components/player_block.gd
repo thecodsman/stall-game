@@ -43,3 +43,4 @@ func apply_ball_ownership(ball_path : NodePath) -> void:
 
 func _on_visibility_changed() -> void:
 	collider.set_deferred("disabled", !visible)
+
