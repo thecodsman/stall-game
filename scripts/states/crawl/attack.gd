@@ -1,6 +1,7 @@
-extends StallCharacterState
+extends CrawlCharacterState
 
 @export var di_power : float
+@export var dtilt_speed : float
 var prev_state : String
 var direction : Vector2
 var power : float
@@ -20,6 +21,8 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 		elif input_dir > PI * 0.25 && input_dir < PI * 0.75: # slide kick
 			player.attack = player.Attack.DOWN
 			player.anim.play("attacks/dtilt")
+			var vel : Vector2 = Vector2(dtilt_speed, 0)
+			player.velocity = (vel * player.sprite.scale.x).rotated(player.side_direction.angle()) 
 
 		elif input_dir < -PI * 0.25 && input_dir > -PI * 0.75:
 			player.attack = player.Attack.UP
@@ -65,7 +68,7 @@ func physics_update(delta : float) -> void:
 			if not player.is_on_floor(): finished.emit("Air")
 		player.Attack.DOWN:
 			check_for_jump()
-			player.velocity.x = lerpf(player.velocity.x, 0, 2*delta)
+			#player.velocity.x = lerpf(player.velocity.x, 0, 2*delta)
 			if player.in_water: player.velocity.x = lerpf(player.velocity.x, 0, 5*delta)
 			if abs(player.velocity.x) < 20: finished.emit("Idle")
 			if not player.is_on_floor(): finished.emit("Air")
@@ -93,7 +96,7 @@ func physics_update(delta : float) -> void:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor(): finished.emit("Landing", {"special_anim": "attacks/dair_land"})
 		player.Attack.BAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
@@ -121,3 +124,7 @@ func exit() -> void:
 
 func bair_velocity_impulse(impulse : Vector2) -> void:
 	player.velocity += impulse * player.sprite.scale
+
+
+func dair_velocity_impulse(impulse : Vector2) -> void:
+	player.velocity += impulse

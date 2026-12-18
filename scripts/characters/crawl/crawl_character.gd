@@ -4,7 +4,8 @@ extends Player
 @export var web_manager : WebManager
 @export var web_lengthen_speed : float = 45
 @export var web_zip_speed : float = 200
-@export var web_rebound_force : float = 100
+@export var web_rebound_force : float = 50
+@export var web_zip_force : float = 100
 @export var web_distance_force_mult : float = 0.05
 enum Attack {
 	NAIR,
@@ -22,6 +23,7 @@ var attack : Attack
 var side_direction : Vector2
 var on_web : bool = false
 var is_zipping : bool
+var rebound_force : float = web_rebound_force
 var web_connection : Vector2
 var web_length : float
 
@@ -79,8 +81,8 @@ func _physics_process(delta: float) -> void:
 		var distance : Vector2 = (web_connection - global_position)
 		var web_length_delta : float = distance.length() - web_length
 		if web_length_delta > 0:
-			var force : Vector2 = -velocity.project(distance)
-			force += (Vector2(web_rebound_force, 0).rotated(distance.angle()) * web_length_delta * web_distance_force_mult)
+			var force : Vector2 = -velocity.project(distance).limit_length(rebound_force)
+			force += (Vector2(rebound_force, 0).rotated(distance.angle()) * web_length_delta * web_distance_force_mult)
 			if force.angle() == distance.angle():
 				velocity += force
 	side_direction = up_direction.rotated(PI/2)
@@ -90,9 +92,12 @@ func _physics_process(delta: float) -> void:
 		velocity = prev_velocity
 	if is_zipping:
 		web_length = maxf(0, web_length - (web_zip_speed * delta))
+		rebound_force = web_zip_force
 		if is_on_floor():
 			web_manager.retract()
 			is_zipping = false
+	else:
+		rebound_force = web_rebound_force
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
