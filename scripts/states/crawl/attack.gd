@@ -100,7 +100,7 @@ func physics_update(delta : float) -> void:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing", {"special_anim": "attacks/dair_land"})
+			if player.is_on_floor(): finished.emit("Landing")
 		player.Attack.BAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)

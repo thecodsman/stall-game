@@ -652,7 +652,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_kp4dk"]
 resource_name = "bair"
-length = 0.8000067083902657
+length = 0.4666733576722442
 step = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -676,7 +676,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [9]
+"values": [6]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -685,10 +685,10 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.46666667, 0.53333336, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06666667, 0.2, 0.26666668, 0.33333334, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+"values": [0, 1, 2, 3, 4, 5]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -700,7 +700,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, 0)]
+"values": [Vector2(-5, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -709,7 +709,7 @@ tracks/4/path = NodePath("Sprite2D/HitBox:active")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.4666667, 0.8),
+"times": PackedFloat32Array(0, 0.19999999, 0.2666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -748,7 +748,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [6]
+"values": [12]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -762,27 +762,13 @@ tracks/8/keys = {
 "update": 1,
 "values": [false]
 }
-tracks/9/type = "method"
+tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("state-machine/Attack")
+tracks/9/path = NodePath("Sprite2D/HitBox/CollisionShape2D:shape:radius")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.46666667),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [Vector2(-80, -30)],
-"method": &"bair_velocity_impulse"
-}]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Sprite2D/HitBox/CollisionShape2D:shape:radius")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -791,7 +777,7 @@ tracks/10/keys = {
 
 [sub_resource type="Animation" id="Animation_6k8g3"]
 resource_name = "dair"
-length = 1.0000067188210786
+length = 0.6000066979594528
 step = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -815,7 +801,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [7]
+"values": [9]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -824,10 +810,10 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.40000004, 0.4666667, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -836,10 +822,10 @@ tracks/3/path = NodePath("Sprite2D/HitBox:active")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.20000002),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.4666667, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, false, true, false, true, false]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -848,10 +834,10 @@ tracks/4/path = NodePath("Sprite2D/HitBox:ownership_damage")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.25]
+"times": PackedFloat32Array(0, 0.40000004),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.2, 0.4]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -872,10 +858,10 @@ tracks/6/path = NodePath("Sprite2D/HitBox:knockback")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.33333334, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 40)]
+"values": [Vector2(0, 25), Vector2(0, 25), Vector2(0, 65)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -884,48 +870,54 @@ tracks/7/path = NodePath("Sprite2D/HitBox:hit_stun")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.40000004),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [8]
+"values": [5, 15]
 }
-tracks/8/type = "method"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("state-machine/Attack")
+tracks/8/path = NodePath("Sprite2D/HitBox:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.2),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"values": [{
-"args": [Vector2(0, 200)],
-"method": &"dair_velocity_impulse"
-}]
+"update": 1,
+"values": [Vector2(0, 0)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Sprite2D/HitBox:position")
+tracks/9/path = NodePath("Sprite2D/HitBox/CollisionShape2D:shape:radius")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [5.0]
 }
-tracks/10/type = "value"
+tracks/10/type = "method"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Sprite2D/HitBox/CollisionShape2D:shape:radius")
+tracks/10/path = NodePath("state-machine/Attack")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [5.0]
+"times": PackedFloat32Array(0.06666667, 0.2, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [Vector2(0, -25)],
+"method": &"dair_velocity_impulse"
+}, {
+"args": [Vector2(0, -25)],
+"method": &"dair_velocity_impulse"
+}, {
+"args": [Vector2(0, -50)],
+"method": &"dair_velocity_impulse"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_jqi18"]
@@ -1043,7 +1035,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.05]
+"values": [0.3]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1067,7 +1059,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [5]
+"values": [16]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -1182,6 +1174,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [5.0]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D/HitBox:ownership_damage")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.45]
+}
 
 [sub_resource type="Animation" id="Animation_gwv0n"]
 resource_name = "fair"
@@ -1269,7 +1273,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.2]
+"values": [0.3]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -1305,7 +1309,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [5]
+"values": [14]
 }
 
 [sub_resource type="Animation" id="Animation_e3t0y"]
@@ -1370,7 +1374,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.2]
+"values": [0.4]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1394,7 +1398,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [5]
+"values": [40]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -1543,7 +1547,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.05]
+"values": [0.2]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -1555,7 +1559,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [2]
+"values": [8]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -1632,7 +1636,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.1]
+"values": [0.5]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -1668,7 +1672,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [45]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -1769,7 +1773,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [7]
+"values": [14]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -1781,7 +1785,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.2]
+"values": [0.375]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -1894,7 +1898,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.1]
+"values": [0.4]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -1930,7 +1934,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [18]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -1960,7 +1964,7 @@ _data = {
 &"uptilt": SubResource("Animation_c5qbj")
 }
 
-[sub_resource type="Gradient" id="Gradient_c3ai6"]
+[sub_resource type="Gradient" id="Gradient_lsjhw"]
 resource_local_to_scene = true
 interpolation_mode = 1
 offsets = PackedFloat32Array(0)
@@ -2036,11 +2040,12 @@ properties/11/replication_mode = 2
 [sub_resource type="CircleShape2D" id="CircleShape2D_jvk4w"]
 radius = 2.0
 
-[node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("web_manager", "input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx")]
+[node name="player" type="CharacterBody2D" unique_id=1099503630 node_paths=PackedStringArray("web_manager", "input", "anim", "sprite", "trail", "kick_collider", "kick_box", "jump_sfx", "state_machine")]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_ye3ig")
 web_manager = NodePath("Sprite2D/web-manager")
+web_lengthen_speed = 100.0
 web_zip_speed = 250.0
 web_rebound_force = 40.0
 web_zip_force = 40.0
@@ -2064,6 +2069,7 @@ trail = NodePath("trail_fx")
 kick_collider = NodePath("Sprite2D/HitBox/CollisionShape2D")
 kick_box = NodePath("Sprite2D/HitBox")
 jump_sfx = NodePath("jump_sfx")
+state_machine = NodePath("state-machine")
 metadata/_custom_type_script = "uid://diphu85ebmxnh"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318694661]
@@ -2100,10 +2106,10 @@ disabled = true
 
 [node name="web-manager" parent="Sprite2D" unique_id=1648890550 instance=ExtResource("14_5dvny")]
 position = Vector2(0, -2)
-web_shoot_speed = 6.0
 pixels_per_point = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086879783]
+visible = false
 shape = SubResource("CircleShape2D_txhq6")
 
 [node name="state-machine" type="Node" parent="." unique_id=1934587860 node_paths=PackedStringArray("initial_state")]
@@ -2197,7 +2203,7 @@ libraries/ = SubResource("AnimationLibrary_dwc3q")
 libraries/attacks = SubResource("AnimationLibrary_hi7c5")
 
 [node name="trail_fx" parent="." unique_id=130092239 node_paths=PackedStringArray("target") instance=ExtResource("5_dwc3q")]
-gradient = SubResource("Gradient_c3ai6")
+gradient = SubResource("Gradient_lsjhw")
 target = NodePath("..")
 
 [node name="jump_sfx" type="AudioStreamPlayer" parent="." unique_id=506811404]

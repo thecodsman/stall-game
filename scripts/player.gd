@@ -188,6 +188,6 @@ func handle_player_hit(_player : Player) -> void:
 	_player.time_scale = 1
 
 
-func _on_hurtbox_hurt(hit_stun: int, knockback: Vector2) -> void:
-	velocity += knockback
-	state_machine.state.finished.emit("HitStun", {"hit_stun_time" : hit_stun})
+func _on_hurtbox_hurt(hit : HitBox) -> void:
+	velocity += hit.knockback
+	state_machine.state.finished.emit("HitStun", {"hit_stun_time" : hit.hit_stun})

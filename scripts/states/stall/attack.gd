@@ -72,13 +72,13 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 	# -----
 	match player.attack:
 		player.Attack.NEUTRAL:
-			player.anim.play("neutral_attack")
+			player.anim.play("attacks/neutral_attack")
 		player.Attack.UP:
-			player.anim.play("up_attack")
+			player.anim.play("attacks/up_attack")
 		player.Attack.SIDE:
-			player.anim.play("side_attack")
+			player.anim.play("attacks/side_attack")
 		player.Attack.DOWN:
-			player.anim.play("down_attack")
+			player.anim.play("attacks/down_attack")
 			direction = Vector2.UP
 			if player.slide_boost_strength > 0:
 				player.velocity.x += player.MAX_SLIDE_BOOST_SPEED * player.slide_boost_strength * player.sprite.scale.x
@@ -89,18 +89,18 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 			player.kick_collider.set_deferred("disabled", false)
 		player.Attack.DASH:
 			const DASH_ATTACK_SPEED_BOOST : float = 120
-			player.anim.play("dash_attack")
+			player.anim.play("attacks/dash_attack")
 			player.velocity.x = DASH_ATTACK_SPEED_BOOST * player.sprite.scale.x
 		player.Attack.UPAIR:
-			player.anim.play("upair")
+			player.anim.play("attacks/upair")
 		player.Attack.NAIR:
-			player.anim.play("nair")
+			player.anim.play("attacks/nair")
 		player.Attack.DAIR:
-			player.anim.play("dair")
+			player.anim.play("attacks/dair")
 		player.Attack.BAIR:
-			player.anim.play("bair")
+			player.anim.play("attacks/bair")
 		player.Attack.FAIR:
-			player.anim.play("fair")
+			player.anim.play("attacks/fair")
 
 
 func physics_update(delta : float) -> void:

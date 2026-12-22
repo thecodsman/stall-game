@@ -33,6 +33,7 @@ func physics_update(delta : float) -> void:
 		if check_for_jump(false): player.jump = player.Jump.HYPER
 	else:
 		check_for_jump()
+	if check_for_attack(): player.attack = player.Attack.DASH
 	check_for_block()
 	if not player.input.just_smashed(): return
 	player.sprite.scale.x = sign(player.direction)

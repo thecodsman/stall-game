@@ -233,7 +233,7 @@ func _update_state(delta : float) -> void:
 					server.global_position.y,
 					5 * delta
 			)
-			const offset : float = 8
+			const offset : float = 12
 			var   side   : int   = sign((stage_size.x / 2) - global_position.x)
 			global_position.x = lerpf(
 					global_position.x,
