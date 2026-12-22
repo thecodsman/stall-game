@@ -2049,6 +2049,7 @@ web_lengthen_speed = 100.0
 web_zip_speed = 250.0
 web_rebound_force = 40.0
 web_zip_force = 40.0
+ball_yank_impulse = 100.0
 DASH_SPEED = 125.0
 ACCEL = 12.0
 AIR_ACCEL = 0.4

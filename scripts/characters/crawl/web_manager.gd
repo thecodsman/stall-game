@@ -1,7 +1,7 @@
 class_name WebManager
 extends Node2D
 
-signal connected(connection_position : Vector2)
+signal connected(connection_position : Vector2, connected_object : Node2D)
 signal disconnected()
 
 @export var web_shoot_speed : float = 8
@@ -17,7 +17,9 @@ enum State {
 	RETRACTED
 	}
 var state : State = State.RETRACTED
+var connected_object : Node2D
 var connected_point : Vector2
+var obj_connection_point : Vector2
 var web_visual_point : Vector2
 var wave : Dictionary[String, float]
 var recoil_wave_amplitude : float
@@ -28,7 +30,9 @@ func shoot_web() -> void:
 	show()
 	raycast.force_raycast_update()
 	state = State.SHOOTING
-	connected_point = raycast.get_collision_point()
+	connected_object = raycast.get_collider()
+	obj_connection_point = connected_object.to_local(raycast.get_collision_point())
+	connected_point = connected_object.to_global(obj_connection_point)
 	web_visual_point = global_position
 	wave  = {
 		"amplitude" : 1,
@@ -44,6 +48,7 @@ func shoot_web() -> void:
 func retract() -> void:
 	disconnected.emit()
 	state = State.RETRACTING
+	connected_object = null
 	wave  = {
 		"amplitude" : 1,
 		"freq1" : randf_range(-0.5,0.5),
@@ -58,6 +63,7 @@ func retract() -> void:
 func _process(delta: float) -> void:
 	var local_connected_point : Vector2 = to_local(connected_point)
 	var total_line_length : float = local_connected_point.length()
+	if connected_object: connected_point = connected_object.to_global(obj_connection_point)
 	match state:
 		State.SHOOTING:
 			web_visual_point = web_visual_point.move_toward(connected_point, total_line_length * web_shoot_speed * delta)
@@ -69,7 +75,7 @@ func _process(delta: float) -> void:
 				timer.start(recoil_time)
 				timer.timeout.connect(func() -> void:
 					state = State.CONNECTED
-					connected.emit(connected_point)
+					connected.emit(connected_point, connected_object)
 					timer.queue_free()
 					)
 		State .RETRACTING:

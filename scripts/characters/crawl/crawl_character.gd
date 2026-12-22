@@ -1,12 +1,15 @@
 class_name CrawlCharacter
 extends Player
 
+@export_group("web")
 @export var web_manager : WebManager
 @export var web_lengthen_speed : float = 45
 @export var web_zip_speed : float = 200
 @export var web_rebound_force : float = 50
 @export var web_zip_force : float = 100
 @export var web_distance_force_mult : float = 0.05
+@export var ball_yank_impulse : float
+@export var player_yank_impulse : float
 @onready var kick_sfx : AudioStreamPlayer = $kick_sfx
 enum Attack {
 	NAIR,
@@ -102,16 +105,27 @@ func _physics_process(delta: float) -> void:
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
 
-func _on_web_connected(connection_position: Vector2) -> void:
-	on_web = true
+func _on_web_connected(connection_position : Vector2, connected_object : Node2D) -> void:
 	is_zipping = false
 	web_connection = connection_position
 	web_length = (connection_position - global_position).length()
+	if connected_object is Ball:
+		connected_object = connected_object as Ball
+		connected_object.velocity += Vector2(ball_yank_impulse, 0).rotated((global_position - connected_object.global_position).angle())
+		web_manager.retract()
+	elif connected_object is Player:
+		connected_object = connected_object as Player
+		connected_object.velocity += player_yank_impulse
+	else:
+		on_web = true
+
+
 
 
 func _on_web_disconnected() -> void:
 	on_web = false
 	is_zipping = false
+	sprite.rotation = 0
 
 
 func _on_water_detector_water_entered() -> void:

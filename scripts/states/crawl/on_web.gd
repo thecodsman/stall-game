@@ -14,12 +14,12 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 
 
 func physics_update(delta : float) -> void:
+	var distance : Vector2 = (player.web_connection - player.global_position)
+	player.sprite.rotation = distance.angle() + (PI / 2)
 	if not player.on_web:
 		finished.emit("Air") ## needs to be first or else overrides other crud
 	if check_for_jump():
 		player.web_manager.retract()
-	var distance : Vector2 = (player.web_connection - player.global_position)
-	player.sprite.rotation = distance.angle() + (PI / 2)
 	if is_zipping:
 		player.web_length = maxf(0, player.web_length - (player.web_zip_speed * delta))
 	if player.input.direction.x:
