@@ -72,13 +72,13 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 	# -----
 	match player.attack:
 		player.Attack.NEUTRAL:
-			player.anim.play("attacks/neutral_attack")
+			player.anim.play("attacks/kick")
 		player.Attack.UP:
 			player.anim.play("attacks/up_attack")
 		player.Attack.SIDE:
 			player.anim.play("attacks/side_attack")
 		player.Attack.DOWN:
-			player.anim.play("attacks/down_attack")
+			player.anim.play("attacks/slide_kick")
 			direction = Vector2.UP
 			if player.slide_boost_strength > 0:
 				player.velocity.x += player.MAX_SLIDE_BOOST_SPEED * player.slide_boost_strength * player.sprite.scale.x
@@ -92,7 +92,7 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 			player.anim.play("attacks/dash_attack")
 			player.velocity.x = DASH_ATTACK_SPEED_BOOST * player.sprite.scale.x
 		player.Attack.UPAIR:
-			player.anim.play("attacks/upair")
+			player.anim.play("attacks/up_air")
 		player.Attack.NAIR:
 			player.anim.play("attacks/nair")
 		player.Attack.DAIR:

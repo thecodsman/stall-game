@@ -115,7 +115,12 @@ func _on_web_connected(connection_position : Vector2, connected_object : Node2D)
 		web_manager.retract()
 	elif connected_object is Player:
 		connected_object = connected_object as Player
-		connected_object.velocity += player_yank_impulse
+		if is_on_floor():
+			connected_object.velocity += Vector2(player_yank_impulse, 0).rotated((global_position - connected_object.global_position).angle())
+		else:
+			connected_object.velocity += Vector2(player_yank_impulse, 0).rotated((global_position - connected_object.global_position).angle())
+			velocity += Vector2(player_yank_impulse, 0).rotated((connected_object.global_position - global_position).angle())
+		web_manager.retract()
 	else:
 		on_web = true
 

@@ -60,6 +60,10 @@ func retract() -> void:
 		}
 
 
+func _ready() -> void:
+	raycast.add_exception(owner)
+
+
 func _process(delta: float) -> void:
 	var local_connected_point : Vector2 = to_local(connected_point)
 	var total_line_length : float = local_connected_point.length()
@@ -78,7 +82,7 @@ func _process(delta: float) -> void:
 					connected.emit(connected_point, connected_object)
 					timer.queue_free()
 					)
-		State .RETRACTING:
+		State.RETRACTING:
 			web_visual_point = web_visual_point.move_toward(global_position, total_line_length * web_shoot_speed * delta)
 			if (web_visual_point - global_position).length() < 1:
 				state = State.RETRACTED
