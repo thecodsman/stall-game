@@ -21,6 +21,12 @@ const empty_button_state : Dictionary[String,int] = {
 	"frame_released":-1,
 	"buffer":0,
 	}
+## ill implement this later, was just stupid before
+# class ButtonState :
+# 	var held : bool
+# 	var frame_pressed : int
+# 	var frame_released : int
+# 	var buffer : int
 @onready var buttons : Dictionary[JoyButton,Dictionary] = {
 	JOY_BUTTON_A:{
 		"held":0,
@@ -115,6 +121,12 @@ func is_button_just_pressed(button : JoyButton, buffer_override : int = -1, test
 		if button_pressed && not test_only: buttons[button].frame_pressed -= buffer ## stop the same input being buffered for multiple actions
 		return button_pressed
 	return (buttons[button].held == 1 and buttons[button].frame_pressed + 1 == Engine.get_physics_frames())
+
+
+func is_button_just_released(button : JoyButton) -> bool:
+	if not is_multiplayer_authority(): return false
+	set_action_state(button)
+	return (buttons[button].held == 0 and buttons[button].frame_released + 1 == Engine.get_physics_frames())
 
 
 func just_smashed() -> bool:

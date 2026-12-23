@@ -8,6 +8,7 @@ extends Player
 @export var web_rebound_force : float = 50
 @export var web_zip_force : float = 100
 @export var web_distance_force_mult : float = 0.05
+@export var web_min_length : float = 3
 @export var ball_yank_impulse : float
 @export var player_yank_impulse : float
 @onready var kick_sfx : AudioStreamPlayer = $kick_sfx
@@ -63,8 +64,18 @@ func stick_to_walls() -> void:
 
 func check_for_web_zip() -> void:
 	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
+		await get_tree().create_timer(0.2).timeout
+		if not on_web: return
 		is_zipping = true
 		velocity = Vector2(web_zip_speed, 0).rotated((web_connection - global_position).angle())
+	elif on_web and input.is_button_just_released(JOY_BUTTON_B):
+		is_zipping = false
+		web_manager.retract()
+
+
+func check_for_web_detach() -> void:
+	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
+		pass
 
 
 func _physics_process(delta: float) -> void:
@@ -101,6 +112,9 @@ func _physics_process(delta: float) -> void:
 			is_zipping = false
 	else:
 		rebound_force = web_rebound_force
+	if on_web and (global_position - web_connection).length() < web_min_length:
+		web_manager.retract()
+		global_position = web_connection
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
@@ -108,8 +122,8 @@ func _physics_process(delta: float) -> void:
 func _on_web_connected(connection_position : Vector2, connected_object : Node2D) -> void:
 	is_zipping = false
 	web_connection = connection_position
-	web_length = (connection_position - global_position).length()
-	if connected_object is Ball:
+	web_length = (connection_position - global_position).length() - 5
+	if connected_object is Ball or connected_object is HackeySack:
 		connected_object = connected_object as Ball
 		connected_object.velocity += Vector2(ball_yank_impulse, 0).rotated((global_position - connected_object.global_position).angle())
 		web_manager.retract()
@@ -123,6 +137,8 @@ func _on_web_connected(connection_position : Vector2, connected_object : Node2D)
 		web_manager.retract()
 	else:
 		on_web = true
+		if is_on_floor():
+			velocity += Vector2(50, 0).rotated((connected_object.global_position - global_position).angle())
 
 
 
