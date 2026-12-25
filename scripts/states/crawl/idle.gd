@@ -7,6 +7,7 @@ func enter(_previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("idle")
 	player.jump = player.Jump.NORMAL
 	if not player.is_on_floor(): finished.emit("Air")
+	if player.on_web: finished.emit("OnWeb")
 
 
 func physics_update(delta : float) -> void:
@@ -21,6 +22,7 @@ func physics_update(delta : float) -> void:
 		finished.emit("InitialSprint")
 	elif direction && side_input:
 		finished.emit("Walk")
+	if player.on_web: finished.emit("OnWeb")
 	if not player.is_on_floor():
 		await get_tree().create_timer(player.COYOTE_TIME).timeout
 		player.jumps -= 1

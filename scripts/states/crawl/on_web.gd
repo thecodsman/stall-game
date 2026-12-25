@@ -32,9 +32,9 @@ func physics_update(delta : float) -> void:
 		player.anim.pause()
 	player.velocity = player.velocity.lerp(Vector2.ZERO, player.AIR_FRICTION * delta)
 	player.apply_gravity(delta)
-	if player.is_on_floor() && player.velocity.length() >= 0:
-		player.spawn_smoke.rpc(Vector2(0,4))
-		finished.emit("Landing")
+	# if player.is_on_floor() && player.velocity.length() >= 0:
+	# 	player.spawn_smoke.rpc(Vector2(0,4))
+	# 	finished.emit("Landing")
 	check_for_dash()
 	check_for_attack()
 

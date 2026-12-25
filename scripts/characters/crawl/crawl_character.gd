@@ -30,7 +30,11 @@ var on_web : bool = false
 var is_zipping : bool
 var rebound_force : float = web_rebound_force
 var web_connection : Vector2
-var web_length : float
+var web_length : float :
+	get():
+		return web_manager.web_length
+	set(length):
+		web_manager.web_length = length
 
 
 func move(delta : float, accel : float = ACCEL, speed : float = RUN_SPEED, flip : bool = true) -> float:
@@ -39,18 +43,17 @@ func move(delta : float, accel : float = ACCEL, speed : float = RUN_SPEED, flip 
 	vel = direction * speed
 	var facing_direction : float = sign(vel)
 	if vel && flip == true && facing_direction != 0: sprite.scale.x = facing_direction
-	if is_on_floor():
+	if is_on_floor() and not on_web:
 		velocity = velocity.lerp(vel * side_direction, accel*delta)
-		web_length = (web_connection - global_position).length()
 	else:
 		velocity.x = lerpf(velocity.x, vel, accel*delta)
 	return facing_direction
 
 
 func apply_gravity(delta : float) -> void:
-	if not is_on_floor():
+	if not is_on_floor() or on_web:
 		velocity.y += gravity * delta
-	else:
+	elif not on_web:
 		velocity += Vector2(0, gravity * delta).rotated(side_direction.angle())
 
 
@@ -89,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	velocity *= time_scale
 	move_and_slide()
 	stick_to_walls()
-	if is_on_floor():
+	if is_on_floor() and not on_web:
 		sprite.rotation = side_direction.angle()
 	elif on_web:
 		var distance : Vector2 = (web_connection - global_position)
@@ -114,6 +117,7 @@ func _physics_process(delta: float) -> void:
 		rebound_force = web_rebound_force
 	if on_web and (global_position - web_connection).length() < web_min_length:
 		web_manager.retract()
+		on_web = false
 		global_position = web_connection
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
