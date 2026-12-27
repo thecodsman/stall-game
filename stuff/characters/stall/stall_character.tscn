@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brh0j5uih2n1d"]
 
 [ext_resource type="Script" uid="uid://bxt6cy68pdn55" path="res://scripts/characters/stall_character.gd" id="1_lo2ye"]
+[ext_resource type="Texture2D" uid="uid://0tonjn311l3h" path="res://sprites/ui/tiny-stall-player-portrait.png" id="2_a7n8m"]
 [ext_resource type="FontFile" uid="uid://dq3ivvjy1lslp" path="res://font/miaow default.ttf" id="2_yi8jm"]
 [ext_resource type="Script" uid="uid://b5mw4udhfihtj" path="res://stuff/debug/label.gd" id="3_a7n8m"]
 [ext_resource type="AudioStream" uid="uid://dckhqsnsynhwp" path="res://sounds/kick.wav" id="4_n53ot"]
@@ -2284,6 +2285,7 @@ HYPER_HOP_VELOCITY = -165.0
 ULTRA_HOP_VELOCITY = -235.0
 SHORT_FLIP_VELOCITY = -93.0
 BACKFLIP_VELOCITY = -135.0
+player_icon = ExtResource("2_a7n8m")
 input = NodePath("Input")
 anim = NodePath("AnimationPlayer")
 sprite = NodePath("Sprite2D")

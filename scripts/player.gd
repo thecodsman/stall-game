@@ -1,6 +1,6 @@
 class_name Player extends CharacterBody2D
 
-@export_category("movement")
+@export_group("movement")
 @export var WALK_SPEED      : float = 65.0
 @export var RUN_SPEED       : float = 100.0
 @export var SUPER_RUN_SPEED : float = 150.0
@@ -14,7 +14,7 @@ class_name Player extends CharacterBody2D
 @export var COYOTE_TIME     : float = 0.05
 @export var MAX_JUMPS       : int   = 2
 @export var FAST_FALL_SPEED : float = 150
-@export_category("water")
+@export_group("water")
 @export var WATER_GRAVITY         : float = 20.0
 @export var WATER_ACCEL           : float = 10.0
 @export var WATER_FRICTION        : float = 7.0
@@ -31,11 +31,12 @@ class_name Player extends CharacterBody2D
 @export var ULTRA_HOP_VELOCITY  : float
 @export var SHORT_FLIP_VELOCITY : float
 @export var BACKFLIP_VELOCITY   : float
-@export_category("misc")
+@export_group("misc")
 @export var player_index     : int = 0
 @export var controller_index : int = 0
 @export var id               : int = 1
-@export_category("dependencies")
+@export var player_icon		 : Texture2D
+@export_group("dependencies")
 @export var input         : PlayerInput        
 @export var anim          : AnimationPlayer    
 @export var sprite        : Sprite2D           
@@ -85,6 +86,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	sprite.self_modulate = self_modulate
 	input.device_index = controller_index
+	# Globals.player_characters.resize(Globals.registered_controllers.size())
+	# Globals.player_characters[Globals.registered_controllers.find(controller_index)] = self
+	# UI.point_displays[player_index].icon.texture = player_icon
 	kick_box.hit.connect(_on_hit)
 
 

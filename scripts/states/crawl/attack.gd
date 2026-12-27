@@ -16,7 +16,7 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 		player.attack = player.Attack.DASH
 		player.anim.play("attacks/dash_attack")
 
-	elif player.is_on_floor():
+	elif player.is_on_floor() and not player.on_web:
 		if player.input.direction.length() <= player.input.NeutralZone:
 			player.attack = player.Attack.NEUTRAL
 			player.anim.play("attacks/ntilt")
@@ -35,7 +35,7 @@ func enter(previous_state : String, _data : Dictionary = {}) -> void:
 			player.attack = player.Attack.SIDE
 			player.anim.play("attacks/ftilt")
 
-	else: ## aerial attacks
+	elif not player.is_on_floor() or player.on_web: ## aerial attacks
 		if player.input.direction.length() <= player.input.NeutralZone:
 			player.attack = player.Attack.NAIR
 			player.anim.play("attacks/nair")

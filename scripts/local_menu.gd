@@ -88,3 +88,4 @@ func _on_back_pressed() -> void:
 func _on_player_selection_changed(player : int, character : CharacterSelectIcon) -> void:
 	var player_box : PlayerBox = player_boxes.get_child(player)
 	player_box.portrait = character.portrait
+	UI.point_displays[player].icon.texture = character.icon

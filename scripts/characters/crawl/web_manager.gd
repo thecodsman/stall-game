@@ -126,8 +126,8 @@ func _draw() -> void:
 			for i : int in point_count:
 				var pos : Vector2 = (local_connected_point / point_count) * i
 				var sine_offset : float = sin(pos.length() / (total_line_length / PI)) * slack
-				## to account for rotation
-				pos += to_local(global_position + Vector2(0, abs(sine_offset)))
+				if i != 0 and i != point_count - 1:
+					pos += to_local(global_position + Vector2(0, abs(sine_offset)))
 				points.append(pos)
 		State.RETRACTING:
 			for i : int in point_count:

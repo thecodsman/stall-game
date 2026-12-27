@@ -2,7 +2,7 @@ extends Control
 
 signal on_transition
 
-@export var point_displays : Array[HBoxContainer]
+@export var point_displays : Array[PlayerPointDisplay]
 @export var scores : Control
 @export var bal_meter : Control
 @export var bal_percent : Label

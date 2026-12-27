@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xrj3n3koq8xw"]
 
 [ext_resource type="Script" uid="uid://xyom3dwxasgb" path="res://scripts/characters/crawl/crawl_character.gd" id="1_ye3ig"]
+[ext_resource type="Texture2D" uid="uid://cuv82d5oxp1sy" path="res://sprites/ui/tiny-crawl-player-portrait.png" id="2_0bteg"]
 [ext_resource type="Script" uid="uid://dqea64wcx8g37" path="res://scripts/components/player_state_machine.gd" id="2_tjy8u"]
 [ext_resource type="Texture2D" uid="uid://dd7gb88u1r2fm" path="res://sprites/characters/crawl/MOVEMENT/IDLE.png" id="3_5h33a"]
 [ext_resource type="Script" uid="uid://c5bvosgoqnxv4" path="res://scripts/shakey_sprite.gd" id="3_kp4dk"]
@@ -2064,6 +2065,7 @@ SHORT_HOP_VELOCITY = -96.0
 SUPER_HOP_VELOCITY = -115.0
 HYPER_HOP_VELOCITY = -135.0
 ULTRA_HOP_VELOCITY = -165.0
+player_icon = ExtResource("2_0bteg")
 input = NodePath("Input")
 anim = NodePath("AnimationPlayer")
 sprite = NodePath("Sprite2D")

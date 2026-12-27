@@ -123,12 +123,13 @@ func online_spawn_players() -> void:
 func local_spawn_players() -> void:
 	for i : int in range(Globals.registered_controllers.size()):
 		var player_scene : PackedScene = Globals.selected_characters[i]
-		var player             : Player           = player_scene.instantiate()
-		var device             : int              = Globals.registered_controllers[i]
-		var point_display      : HBoxContainer    = UI.point_displays[i]
-		var portrait_material  : ShaderMaterial   = point_display.portrait.material
-		var output_color_array : PackedColorArray = [Globals.current_player_colors[i]]
+		var player             : Player             = player_scene.instantiate()
+		var device             : int                = Globals.registered_controllers[i]
+		var point_display      : PlayerPointDisplay = UI.point_displays[i]
+		var portrait_material  : ShaderMaterial     = point_display.portrait.material
+		var output_color_array : PackedColorArray   = [Globals.current_player_colors[i]]
 		point_display.show()
+		#point_display.portrait.texture = Globals.player_characters[i].player_icon
 		portrait_material.set_shader_parameter("output_palette_array", output_color_array)
 		point_display.portrait.modulate = Globals.current_player_colors[i]
 		player.id               = 1
