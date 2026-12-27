@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cy72qs6yxnjeg"]
+[gd_scene format=3 uid="uid://cy72qs6yxnjeg"]
 
 [ext_resource type="Texture2D" uid="uid://dygsan64sbrfl" path="res://sprites/score_line_inactive.png" id="1_ffr4m"]
 [ext_resource type="Script" uid="uid://dxn1lt84doe2d" path="res://scripts/score_line.gd" id="1_j0sp3"]
@@ -13,21 +13,21 @@ properties/1/path = NodePath(".:position")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[node name="score_line" type="Node2D"]
+[node name="score_line" type="Node2D" unique_id=725049193]
 z_index = -2
 script = ExtResource("1_j0sp3")
 frame_delay = 3
 active_text = "SPIKE IT!"
 text_width = 52
 
-[node name="inactive" type="Line2D" parent="."]
+[node name="inactive" type="Line2D" parent="." unique_id=856163493]
 texture_repeat = 2
 points = PackedVector2Array(0, 0, 96, 0)
 width = 1.0
 texture = ExtResource("1_ffr4m")
 texture_mode = 1
 
-[node name="active" type="Line2D" parent="."]
+[node name="active" type="Line2D" parent="." unique_id=2113441110]
 visible = false
 texture_repeat = 2
 points = PackedVector2Array(-10, 0, 96, 0)
@@ -35,7 +35,7 @@ width = 4.0
 texture = ExtResource("4_2t0m6")
 texture_mode = 1
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=855581482]
 visible = false
 texture_filter = 1
 offset_top = 3.0
@@ -45,5 +45,5 @@ theme = ExtResource("3_666yg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=219643310]
 replication_config = SubResource("SceneReplicationConfig_j0sp3")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b7cq1sf5w48ma"]
+[gd_scene format=3 uid="uid://b7cq1sf5w48ma"]
 
 [ext_resource type="Texture2D" uid="uid://bba606p5fx11d" path="res://sprites/smoke.png" id="1_oonhy"]
 
@@ -23,7 +23,7 @@ anim_speed_min = 0.71
 anim_speed_max = 1.18
 anim_offset_max = 0.0593
 
-[node name="smoke" type="GPUParticles2D"]
+[node name="smoke" type="GPUParticles2D" unique_id=2026316604]
 material = SubResource("CanvasItemMaterial_6ijnk")
 emitting = false
 amount = 4

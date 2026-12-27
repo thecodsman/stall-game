@@ -179,13 +179,13 @@ offset_bottom = 103.0
 color = Color(0, 1, 0, 1)
 
 [node name="players" type="HBoxContainer" parent="SubViewportContainer/game" unique_id=2121781296]
-layout_direction = 2
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 7.0
 offset_bottom = 41.0
 grow_horizontal = 2
 size_flags_horizontal = 3
+layout_direction = 2
 theme_override_constants/separation = 2
 alignment = 1
 

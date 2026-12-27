@@ -8,8 +8,8 @@ uniform float spill : hint_range(0.0,1.0) = 0.1;
 // From https://github.com/libretro/glsl-shaders/blob/master/nnedi3/shaders/rgb-to-yuv.glsl
 vec2 RGBtoUV(vec3 rgb) {
   return vec2(
-    rgb.r * -0.169 + rgb.g * -0.331 + rgb.b *  0.5    + 0.5,
-    rgb.r *  0.5   + rgb.g * -0.419 + rgb.b * -0.081  + 0.5
+	rgb.r * -0.169 + rgb.g * -0.331 + rgb.b *  0.5    + 0.5,
+	rgb.r *  0.5   + rgb.g * -0.419 + rgb.b * -0.081  + 0.5
   );
 }
 

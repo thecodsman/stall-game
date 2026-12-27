@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://mydxpveosvok"]
+[gd_scene format=3 uid="uid://mydxpveosvok"]
 
 [sub_resource type="Gradient" id="Gradient_4b7ne"]
 offsets = PackedFloat32Array(1)
@@ -30,7 +30,7 @@ gravity = Vector3(0, 98, 0)
 scale_max = 3.0
 color = Color(1, 1, 1, 0.686275)
 
-[node name="splash_particles" type="GPUParticles2D"]
+[node name="splash_particles" type="GPUParticles2D" unique_id=1046116154]
 emitting = false
 amount = 1
 texture = SubResource("GradientTexture2D_mrodr")

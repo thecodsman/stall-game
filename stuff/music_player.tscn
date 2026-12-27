@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cqpe41vpdaw67"]
+[gd_scene format=3 uid="uid://cqpe41vpdaw67"]
 
 [ext_resource type="AudioStream" uid="uid://b1hkepqin6cmh" path="res://music/stall_menu.mp3" id="1_ht52q"]
 [ext_resource type="AudioStream" uid="uid://bfqrto1yy6gj7" path="res://music/stall_menu_main_loop.mp3" id="2_0o21y"]
@@ -77,7 +77,7 @@ Vector2i(3, 1): {
 }
 }
 
-[node name="music_player" type="AudioStreamPlayer"]
+[node name="music_player" type="AudioStreamPlayer" unique_id=988457953]
 stream = SubResource("AudioStreamInteractive_vl365")
 autoplay = true
 bus = &"Music"

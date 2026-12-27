@@ -1,17 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://cyqlvsbi6lkfs"]
+[gd_scene format=3 uid="uid://cyqlvsbi6lkfs"]
 
 [ext_resource type="Texture2D" uid="uid://cm473x6cji1it" path="res://sprites/hit-effect.png" id="1_5ag6g"]
 [ext_resource type="Script" uid="uid://m7vkjyfw2rev" path="res://scripts/spark.gd" id="1_c0pgx"]
 
-[node name="spark" type="Node2D"]
+[node name="spark" type="Node2D" unique_id=1256527699]
 scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_c0pgx")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=606869539]
 scale = Vector2(0.5, 1)
 texture = ExtResource("1_5ag6g")
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1059153081]
 position = Vector2(1, 0)
 rotation = 1.5708
 scale = Vector2(0.5, 1)

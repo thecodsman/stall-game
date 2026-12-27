@@ -66,6 +66,6 @@ void fragment(){
 			}
 		}
 	}
-    vec3 final_color = mix(outline_color.rgb, sprite_color.rgb * modulate.rgb, sprite_color.a * modulate.a);
-    COLOR = vec4(final_color, clamp(alpha, 0.0, 1.0));
+	vec3 final_color = mix(outline_color.rgb, sprite_color.rgb * modulate.rgb, sprite_color.a * modulate.a);
+	COLOR = vec4(final_color, clamp(alpha, 0.0, 1.0));
 }

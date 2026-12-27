@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://cqvo366wtlbkf"]
+[gd_scene format=3 uid="uid://cqvo366wtlbkf"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_c280i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raa0v"]
 size = Vector2(8, 8)
 
-[node name="StaticBody2D" type="StaticBody2D"]
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1065544]
 collision_mask = 0
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1544988076]
 scale = Vector2(8, 8)
 mesh = SubResource("BoxMesh_c280i")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108006028]
 shape = SubResource("RectangleShape2D_raa0v")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://67kmtct7wlm2"]
+[gd_scene format=3 uid="uid://67kmtct7wlm2"]
 
 [ext_resource type="Script" uid="uid://bsut4563srnqd" path="res://scripts/player_ui.gd" id="1_4troq"]
 [ext_resource type="Texture2D" uid="uid://16lfnax57omw" path="res://sprites/ui/player-portrait-border-ui.png" id="1_5agx8"]
@@ -13,31 +13,31 @@ shader_parameter/palette_array_size = 1
 shader_parameter/input_palette_array = PackedColorArray(0, 0, 0, 1)
 shader_parameter/output_palette_array = PackedColorArray(0.160784, 0.682353, 1, 1)
 
-[node name="player-ui" type="HBoxContainer"]
+[node name="player-ui" type="HBoxContainer" unique_id=79018047]
 offset_right = 48.0
 offset_bottom = 11.0
 size_flags_vertical = 0
 script = ExtResource("1_4troq")
 
-[node name="portrait" type="TextureRect" parent="."]
+[node name="portrait" type="TextureRect" parent="." unique_id=1222293523]
 modulate = Color(0.160784, 0.682353, 1, 1)
 material = SubResource("ShaderMaterial_4troq")
-layout_direction = 2
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+layout_direction = 2
 texture = ExtResource("1_5agx8")
 stretch_mode = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="portrait"]
+[node name="Sprite2D" type="Sprite2D" parent="portrait" unique_id=675514952]
 position = Vector2(6, 5)
 texture = ExtResource("2_w3woq")
 
-[node name="tallys" type="HBoxContainer" parent="."]
+[node name="tallys" type="HBoxContainer" parent="." unique_id=311548670]
 layout_mode = 2
 theme_override_constants/separation = -2
 
-[node name="TextureRect" type="TextureRect" parent="tallys"]
+[node name="TextureRect" type="TextureRect" parent="tallys" unique_id=928305516]
 self_modulate = Color(0.352941, 0.333333, 0.290196, 1)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -45,7 +45,7 @@ size_flags_vertical = 0
 texture = ExtResource("4_e141e")
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="tallys"]
+[node name="TextureRect2" type="TextureRect" parent="tallys" unique_id=800980299]
 self_modulate = Color(0.352941, 0.333333, 0.290196, 1)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -53,7 +53,7 @@ size_flags_vertical = 0
 texture = ExtResource("4_e141e")
 stretch_mode = 4
 
-[node name="TextureRect3" type="TextureRect" parent="tallys"]
+[node name="TextureRect3" type="TextureRect" parent="tallys" unique_id=1582371914]
 self_modulate = Color(0.352941, 0.333333, 0.290196, 1)
 layout_mode = 2
 size_flags_horizontal = 0

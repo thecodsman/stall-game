@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cg4flosl1w4qt"]
+[gd_scene format=3 uid="uid://cg4flosl1w4qt"]
 
 [ext_resource type="Script" uid="uid://cqvto5verigqj" path="res://scripts/hit-fx.gd" id="1_imrq8"]
 [ext_resource type="Texture2D" uid="uid://cm473x6cji1it" path="res://sprites/hit-effect.png" id="1_liydi"]
@@ -79,21 +79,19 @@ _data = {
 &"default": SubResource("Animation_imrq8")
 }
 
-[node name="hit-fx" type="Node2D"]
+[node name="hit-fx" type="Node2D" unique_id=1001394355]
 script = ExtResource("1_imrq8")
 
-[node name="lines" type="Node2D" parent="."]
+[node name="lines" type="Node2D" parent="." unique_id=83960250]
 
-[node name="line" type="Sprite2D" parent="lines"]
+[node name="line" type="Sprite2D" parent="lines" unique_id=1512334953]
 scale = Vector2(2, 1)
 texture = ExtResource("1_liydi")
 
-[node name="line2" type="Sprite2D" parent="lines"]
+[node name="line2" type="Sprite2D" parent="lines" unique_id=1871382481]
 scale = Vector2(2, 1)
 texture = ExtResource("1_liydi")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_cjeex")
-}
-autoplay = "default"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1393430681]
+libraries/ = SubResource("AnimationLibrary_cjeex")
+autoplay = &"default"

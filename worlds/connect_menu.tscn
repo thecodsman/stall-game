@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://jhomeys3bfhg"]
+[gd_scene format=3 uid="uid://jhomeys3bfhg"]
 
 [ext_resource type="Script" uid="uid://u46bcxk0kgsh" path="res://scripts/connect_menu.gd" id="1_7571w"]
 [ext_resource type="PackedScene" uid="uid://dga37kf5dchc3" path="res://shaders/backgrounds/online.tscn" id="2_kvax6"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://qajfx3mm4330" path="res://sprites/ui/back_arrow.png" id="4_7571w"]
 [ext_resource type="Script" uid="uid://nwak2u0atp4m" path="res://scripts/ip_menu.gd" id="4_bblat"]
 
-[node name="connect_menu" type="Control"]
+[node name="connect_menu" type="Control" unique_id=449251401]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,21 +15,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7571w")
 
-[node name="online_background" parent="." instance=ExtResource("2_kvax6")]
+[node name="online_background" parent="." unique_id=1845678693 instance=ExtResource("2_kvax6")]
 
-[node name="Tabs" type="TabContainer" parent="."]
-layout_direction = 2
+[node name="Tabs" type="TabContainer" parent="." unique_id=1284774656]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+layout_direction = 2
 theme = ExtResource("3_kvax6")
 tab_alignment = 2
 current_tab = 0
 
-[node name="Steam" type="Control" parent="Tabs"]
+[node name="Steam" type="Control" parent="Tabs" unique_id=471035719]
 layout_mode = 2
 focus_neighbor_left = NodePath("../../back")
 focus_neighbor_top = NodePath("buttons/steam_host")
@@ -40,14 +40,14 @@ focus_previous = NodePath("../../back")
 focus_mode = 2
 metadata/_tab_index = 0
 
-[node name="buttons" type="VBoxContainer" parent="Tabs/Steam"]
+[node name="buttons" type="VBoxContainer" parent="Tabs/Steam" unique_id=1495907870]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 18.0
 offset_right = 76.0
 offset_bottom = 58.0
 
-[node name="steam_host" type="Button" parent="Tabs/Steam/buttons"]
+[node name="steam_host" type="Button" parent="Tabs/Steam/buttons" unique_id=1362216046]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../back")
@@ -56,19 +56,19 @@ focus_next = NodePath("../..")
 focus_previous = NodePath("../../../../back")
 text = "Host"
 
-[node name="steam_quick_match" type="Button" parent="Tabs/Steam/buttons"]
+[node name="steam_quick_match" type="Button" parent="Tabs/Steam/buttons" unique_id=196862775]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 theme = ExtResource("3_kvax6")
 text = "Quick Play"
 
-[node name="steam_server_list" type="Button" parent="Tabs/Steam/buttons"]
+[node name="steam_server_list" type="Button" parent="Tabs/Steam/buttons" unique_id=93235131]
 visible = false
 layout_mode = 2
 disabled = true
 text = "Server List"
 
-[node name="IP" type="Control" parent="Tabs"]
+[node name="IP" type="Control" parent="Tabs" unique_id=1077267215]
 visible = false
 layout_mode = 2
 focus_neighbor_left = NodePath("../Steam")
@@ -80,7 +80,7 @@ focus_mode = 2
 script = ExtResource("4_bblat")
 metadata/_tab_index = 1
 
-[node name="IP" type="VBoxContainer" parent="Tabs/IP"]
+[node name="IP" type="VBoxContainer" parent="Tabs/IP" unique_id=1189753379]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -88,7 +88,7 @@ offset_top = 4.0
 offset_bottom = -3.0
 theme_override_constants/separation = 1
 
-[node name="ip" type="LineEdit" parent="Tabs/IP/IP"]
+[node name="ip" type="LineEdit" parent="Tabs/IP/IP" unique_id=998437278]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../../back")
 focus_neighbor_bottom = NodePath("../port")
@@ -97,7 +97,7 @@ theme = ExtResource("3_kvax6")
 text = "127.0.0.1"
 placeholder_text = "ip address"
 
-[node name="port" type="LineEdit" parent="Tabs/IP/IP"]
+[node name="port" type="LineEdit" parent="Tabs/IP/IP" unique_id=2143115967]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ip")
 focus_neighbor_bottom = NodePath("../../buttons/connect")
@@ -106,7 +106,7 @@ theme = ExtResource("3_kvax6")
 text = "5835"
 placeholder_text = "port"
 
-[node name="buttons" type="HBoxContainer" parent="Tabs/IP"]
+[node name="buttons" type="HBoxContainer" parent="Tabs/IP" unique_id=929371063]
 layout_mode = 0
 offset_left = -2.0
 offset_top = 57.0
@@ -114,7 +114,7 @@ offset_right = 97.0
 offset_bottom = 77.0
 alignment = 1
 
-[node name="connect" type="Button" parent="Tabs/IP/buttons"]
+[node name="connect" type="Button" parent="Tabs/IP/buttons" unique_id=765831268]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 focus_neighbor_left = NodePath("../host")
@@ -126,7 +126,7 @@ focus_previous = NodePath("../../IP/port")
 theme = ExtResource("3_kvax6")
 text = "CONNECT"
 
-[node name="host" type="Button" parent="Tabs/IP/buttons"]
+[node name="host" type="Button" parent="Tabs/IP/buttons" unique_id=1484958719]
 custom_minimum_size = Vector2(35, 0)
 layout_mode = 2
 focus_neighbor_left = NodePath("../connect")
@@ -138,7 +138,7 @@ focus_previous = NodePath("../connect")
 theme = ExtResource("3_kvax6")
 text = "HOST"
 
-[node name="back" type="Button" parent="."]
+[node name="back" type="Button" parent="." unique_id=658461964]
 layout_mode = 1
 offset_left = 1.0
 offset_top = 1.0

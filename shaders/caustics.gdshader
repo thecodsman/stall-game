@@ -11,7 +11,7 @@ uniform float intensity = .005;
 
 void fragment()
 {
-    lowp vec2 p = mod(UV*TAU, TAU)-250.0;
+	lowp vec2 p = mod(UV*TAU, TAU)-250.0;
 	lowp vec2 i = vec2(p);
 	lowp float c = 1.0;
 	lowp float t = TIME * speed;
@@ -24,8 +24,8 @@ void fragment()
 	c /= float(iteration_times);
 	c = 1.17-pow(c, 1.4);
 	vec4 colour = vec4(pow(abs(c), 8.0));
-    colour = clamp(colour + color, 0.0, 1.0);
-    colour.a = round(colour.a);
+	colour = clamp(colour + color, 0.0, 1.0);
+	colour.a = round(colour.a);
 	colour = colour * caustic_color;
 	COLOR = colour;
 }
