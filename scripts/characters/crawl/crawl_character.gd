@@ -95,6 +95,8 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not on_web:
 		sprite.rotation = side_direction.angle()
 	elif on_web:
+		if input.direction.y:
+			web_length += web_lengthen_speed * delta * input.direction.y
 		var distance : Vector2 = (web_connection - global_position)
 		var web_length_delta : float = distance.length() - web_length
 		if web_length_delta > 0:

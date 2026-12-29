@@ -25,9 +25,9 @@ func physics_update(delta : float) -> void:
 	if player.input.direction.x:
 		player.move(delta, player.air_accel, player.air_speed, false)
 	if player.input.direction.y:
-		player.web_length += player.web_lengthen_speed * delta * player.input.direction.y
-		if not player.anim.is_playing():
-			player.anim.play()
+		#player.web_length += player.web_lengthen_speed * delta * player.input.direction.y
+		if not player.anim.current_animation == "on_web":
+			player.anim.play("on_web")
 	elif player.anim.is_playing():
 		player.anim.pause()
 	player.velocity = player.velocity.lerp(Vector2.ZERO, player.AIR_FRICTION * delta)

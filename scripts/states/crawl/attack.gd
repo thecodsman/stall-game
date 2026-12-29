@@ -88,29 +88,29 @@ func physics_update(delta : float) -> void:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor() and not player.on_web: finished.emit("Landing")
 		player.Attack.NAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
 			player.sprite.rotation += PI * delta * 4
 			player.kick_box.rotation = -player.sprite.rotation
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor() and not player.on_web: finished.emit("Landing")
 		player.Attack.DAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor() and not player.on_web: finished.emit("Landing")
 		player.Attack.BAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor() and not player.on_web: finished.emit("Landing")
 		player.Attack.FAIR:
 			player.move(delta, player.air_accel, player.air_speed, false)
 			player.velocity = player.velocity.lerp(Vector2.ZERO, player.air_friction*delta)
 			player.apply_gravity(delta)
-			if player.is_on_floor(): finished.emit("Landing")
+			if player.is_on_floor() and not player.on_web: finished.emit("Landing")
 	if player.anim.current_animation == "":
 		finished.emit("Idle")
 	player.check_for_fastfall()
