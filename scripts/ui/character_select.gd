@@ -142,6 +142,7 @@ func select_character(player : int) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func deselect_character(player : int) -> void:
+	await get_tree().physics_frame ## wait a frame so we dont back out of the menu
 	if not selected.get(player): return
 	selected[player].focusing.append(player)
 	focusing[player] = selected[player]

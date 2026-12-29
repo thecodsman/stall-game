@@ -32,7 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			JOY_BUTTON_LEFT_SHOULDER:
 				switch_color(player, -1)
 			JOY_BUTTON_B:
-				_on_back_pressed()
+				if player != -1 and character_select.selected.get(player) == null: 
+					_on_back_pressed()
 			_:
 				if Globals.registered_controllers.has(event.device) || Globals.registered_controllers.size() >= player_boxes.get_child_count(): return
 				register_player(event.device)
