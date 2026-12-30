@@ -67,12 +67,13 @@ func stick_to_walls() -> void:
 
 func check_for_web_zip() -> void:
 	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.125).timeout
 		if not on_web: return
 		is_zipping = true
-		velocity = Vector2(web_zip_speed, 0).rotated((web_connection - global_position).angle())
+		trail.start()
 	elif on_web and input.is_button_just_released(JOY_BUTTON_B):
 		is_zipping = false
+		trail.stop()
 		web_manager.retract()
 
 
@@ -96,7 +97,7 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation = side_direction.angle()
 	elif on_web:
 		if input.direction.y:
-			web_length += web_lengthen_speed * delta * input.direction.y
+			web_length += web_lengthen_speed * delta * input.direction.y * time_scale
 		var distance : Vector2 = (web_connection - global_position)
 		var web_length_delta : float = distance.length() - web_length
 		if web_length_delta > 0:
@@ -110,17 +111,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = prev_velocity
 	if is_zipping:
-		web_length = maxf(0, web_length - (web_zip_speed * delta))
-		rebound_force = web_zip_force
-		if is_on_floor():
-			web_manager.retract()
-			is_zipping = false
+		velocity = Vector2(web_zip_force, 0).rotated((web_connection - global_position).angle())
+		web_length = (web_connection - global_position).length()
 	else:
 		rebound_force = web_rebound_force
-	if on_web and (global_position - web_connection).length() < web_min_length:
+	if on_web and (global_position - web_connection).length() < web_min_length && is_on_floor():
 		web_manager.retract()
+		#global_position = web_connection
 		on_web = false
-		global_position = web_connection
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
@@ -145,8 +143,6 @@ func _on_web_connected(connection_position : Vector2, connected_object : Node2D)
 		on_web = true
 		if is_on_floor():
 			velocity += Vector2(50, 0).rotated((connected_object.global_position - global_position).angle())
-
-
 
 
 func _on_web_disconnected() -> void:

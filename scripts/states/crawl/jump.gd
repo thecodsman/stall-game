@@ -8,6 +8,8 @@ var was_on_web : bool = false
 
 func enter(previous_state : String, _data : Dictionary = {}) -> void:
 	player.anim.play("jump")
+	if player.on_web:
+		player.web_manager.retract()
 	if previous_state == "OnWeb":
 		was_on_web = true
 	else:

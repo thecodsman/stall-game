@@ -19,4 +19,5 @@ func physics_update(delta : float) -> void:
 
 func _on_web_connected(_connection_position : Vector2, connection_object : Node2D) -> void:
 	if connection_object is Ball or connection_object is Player: return
+	if state_machine.state.name == "HitStun": return
 	finished.emit("OnWeb")

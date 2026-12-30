@@ -7,6 +7,9 @@ func enter(_previous_state : String, data : Dictionary = {}) -> void:
 		player.anim.play(data["special_anim"])
 	player.jumps = player.MAX_JUMPS
 	player.dashes = 1
+	player.on_web = false
+	player.is_zipping = false
+	player.trail.stop()
 
 
 func physics_update(delta : float) -> void:
