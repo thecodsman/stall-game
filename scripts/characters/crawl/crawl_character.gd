@@ -66,9 +66,10 @@ func stick_to_walls() -> void:
 
 
 func check_for_web_zip() -> void:
-	if on_web and input.is_button_just_pressed(JOY_BUTTON_B):
+	if input.is_button_just_pressed(JOY_BUTTON_B):
+		if not on_web: await web_manager.connected
 		await get_tree().create_timer(0.125).timeout
-		if not on_web: return
+		if not input.is_joy_button_pressed(JOY_BUTTON_B) or not on_web: return
 		is_zipping = true
 		trail.start()
 	elif on_web and input.is_button_just_released(JOY_BUTTON_B):
@@ -117,14 +118,13 @@ func _physics_process(delta: float) -> void:
 		rebound_force = web_rebound_force
 	if on_web and (global_position - web_connection).length() < web_min_length && is_on_floor():
 		web_manager.retract()
-		#global_position = web_connection
 		on_web = false
 	global_position.x = fposmod(global_position.x, stage_size.x)
 	global_position.y = fposmod(global_position.y, stage_size.y)
 
 
 func _on_web_connected(connection_position : Vector2, connected_object : Node2D) -> void:
-	is_zipping = false
+	#is_zipping = false
 	web_connection = connection_position
 	web_length = (connection_position - global_position).length() - 5
 	if connected_object is Ball or connected_object is HackeySack:

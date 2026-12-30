@@ -9,7 +9,6 @@ var score_line_height : float
 
 func _ready() -> void:
 	spawn_score_line()
-	#ball.stage_size = stage_size
 	for i : int in range(players.size()):
 		var player : Player = players[i]
 		player.stage_size = stage_size

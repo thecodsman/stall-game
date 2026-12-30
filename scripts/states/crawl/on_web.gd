@@ -2,7 +2,7 @@ extends CrawlCharacterState
 
 @export var rebound_force : float = 25
 @export var distance_force_mult : float = 0.05
-var is_zipping : bool = false
+#var is_zipping : bool = false
 
 
 func enter(_previous_state : String, _data : Dictionary = {}) -> void:
@@ -18,8 +18,6 @@ func physics_update(delta : float) -> void:
 	player.sprite.rotation = distance.angle() + (PI / 2)
 	if not player.on_web:
 		finished.emit("Air") ## needs to be first or else overrides other crud
-	# if is_zipping:
-		#player.web_length = maxf(0, player.web_length - (player.web_zip_speed * delta))
 	if player.input.direction.x:
 		player.move(delta, player.air_accel, player.air_speed, false)
 	if player.input.direction.y:
@@ -33,3 +31,8 @@ func physics_update(delta : float) -> void:
 	check_for_attack()
 	check_for_jump()
 
+
+func _on_web_disconnected() -> void:
+	if state_machine.state != self: return
+	finished.emit("Air")
+		

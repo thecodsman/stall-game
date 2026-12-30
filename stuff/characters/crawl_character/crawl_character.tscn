@@ -2272,6 +2272,7 @@ shape = SubResource("CircleShape2D_jvk4w")
 [connection signal="connected" from="Sprite2D/web-manager" to="." method="_on_web_connected"]
 [connection signal="connected" from="Sprite2D/web-manager" to="state-machine/WebShoot" method="_on_web_connected"]
 [connection signal="disconnected" from="Sprite2D/web-manager" to="." method="_on_web_disconnected"]
+[connection signal="disconnected" from="Sprite2D/web-manager" to="state-machine/OnWeb" method="_on_web_disconnected"]
 [connection signal="visibility_changed" from="block" to="block" method="_on_visibility_changed"]
 [connection signal="body_entered" from="block/block_sprite/Area2D" to="block" method="_on_body_entered"]
 [connection signal="water_entered" from="water_detector" to="." method="_on_water_detector_water_entered"]
